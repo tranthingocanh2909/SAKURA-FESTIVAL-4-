@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lễ Hội Hoa Anh Đào Gigamall 2026 - Cung Đường Vàng Sakura</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(to bottom, #fff5f7, #ffe3ec);
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* Custom Cherry Blossom Falling Animation */
+        .cherry-blossom-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+            overflow: hidden;
+        }
+        .petal {
+            position: absolute;
+            background: #ffb7c5;
+            border-radius: 150% 0 150% 150%;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(105vh) translateX(100px) rotate(225deg);
+                opacity: 0;
+            }
+        }
+        /* Glassmorphism card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 182, 193, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(255, 182, 193, 0.15);
+        }
+        /* Active Tab Highlight */
+        .active-menu-item {
+            color: #db2777 !important;
+            border-bottom: 2px solid #db2777;
+        }
+        /* Hidden Class for SPA routing */
+        .app-page {
+            display: none;
+        }
+        .app-page.active {
+            display: block;
+        }
+        /* Map custom styles */
+        .map-container {
+            position: relative;
+            background: #ffd0dc;
+            border: 3px solid #db2777;
+            border-radius: 16px;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff0f3;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f472b6;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col relative overflow-x-hidden">
+
+    <!-- Cánh hoa anh đào rơi -->
+    <div class="cherry-blossom-container" id="petalContainer"></div>
+
+    <!-- HEADER STICKY -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-pink-100 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('home')">
+                    <span class="text-2xl sm:text-3xl">🌸</span>
+                    <div>
+                        <h1 class="text-pink-600 font-extrabold text-lg sm:text-xl tracking-tight leading-none">GIGAMALL</h1>
+                        <p class="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-1">Sakura Festival 2026</p>
+                    </div>
+                </div>
+
+                <!-- Navigation - Desktop -->
+                <nav class="hidden xl:flex space-x-1 sm:space-x-3 text-sm font-semibold text-gray-600">
+                    <button onclick="navigateTo('home')" class="nav-link px-3 py-2 rounded-md hover:text-pink-600 transition-colors" data-page="home">Trang chủ</button>
+                    <button onclick="navigateTo('game')" class="nav-link px-3 py-2 rounded-md hover:text-pink-600 transition-colors" data-page="game">Sơ đồ & Check-in</button>
+                    <button onclick="navigateTo('yukata')" class="nav-link px-3 py-2 rounded-md hover:text-pink-600 transition-colors" data-page="yukata">Trải nghiệm Yukata</button>
+                    <button onclick="navigateTo('haunted')" class="nav-link px-3 py-2 rounded-md hover:text-pink-600 transition-colors" data-page="haunted">Nhà Ma</button>
+                    <button onclick="navigateTo('community')" class="nav-link px-3 py-2 rounded-md hover:text-pink-600 transition-colors" data-page="community">Cộng đồng</button>
+                    <button onclick="navigateTo('culture')" class="nav-link px-3 py-2 rounded-md hover:text-pink-600 transition-colors" data-page="culture">Văn hóa</button>
+                    <button onclick="navigateTo('history')" class="nav-link px-3 py-2 rounded-md hover:text-pink-600 transition-colors" data-page="history">Lịch sử</button>
+                </nav>
+
+                <!-- Actions (Language, Auth) -->
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <!-- Language Switcher -->
+                    <button onclick="toggleLanguage()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-pink-200 bg-pink-50 hover:bg-pink-100 text-xs sm:text-sm font-bold text-pink-700 transition-all">
+                        <span id="langFlag">🇻🇳</span>
+                        <span id="langLabel" class="hidden sm:inline">Tiếng Việt</span>
+                    </button>
+
+                    <!-- User Profile / Auth State -->
+                    <div id="authStateContainer" class="flex items-center">
+                        <!-- Sẽ render động qua javascript -->
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileMenu()" class="xl:hidden p-2 text-gray-600 hover:text-pink-600 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobileMenu" class="hidden xl:hidden bg-white border-t border-pink-100 shadow-lg px-4 py-4 space-y-2 animate-fade-in">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 text-gray-700 font-semibold hover:bg-pink-50 hover:text-pink-600 rounded-lg">Trang chủ</button>
+            <button onclick="navigateTo('game'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 text-gray-700 font-semibold hover:bg-pink-50 hover:text-pink-600 rounded-lg">Sơ đồ & Check-in</button>
+            <button onclick="navigateTo('yukata'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 text-gray-700 font-semibold hover:bg-pink-50 hover:text-pink-600 rounded-lg">Trải nghiệm Yukata</button>
+            <button onclick="navigateTo('haunted'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 text-gray-700 font-semibold hover:bg-pink-50 hover:text-pink-600 rounded-lg">Nhà ma Huyết Anh Đào</button>
+            <button onclick="navigateTo('community'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 text-gray-700 font-semibold hover:bg-pink-50 hover:text-pink-600 rounded-lg">Cộng đồng (Manga & Cosplay)</button>
+            <button onclick="navigateTo('culture'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 text-gray-700 font-semibold hover:bg-pink-50 hover:text-pink-600 rounded-lg">Câu chuyện văn hóa</button>
+            <button onclick="navigateTo('history'); toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 text-gray-700 font-semibold hover:bg-pink-50 hover:text-pink-600 rounded-lg">Lịch sử cá nhân</button>
+        </div>
+    </header>
+
+    <!-- MAIN APP WRAPPER -->
+    <main class="flex-grow">
+
+        <!-- ================= PAGE 1: LOGIN & REGISTER (BẮT BUỘC ĐĂNG KÝ) ================= -->
+        <div id="page-login" class="app-page max-w-xl mx-auto px-4 py-12">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 border border-pink-200">
+                <div class="text-center mb-6">
+                    <span class="text-4xl">🌸</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-pink-700 mt-2" data-i18n="auth_title">ĐĂNG KÝ THAM GIA LỄ HỘI</h2>
+                    <p class="text-sm text-gray-500 mt-2" data-i18n="auth_subtitle">Bạn cần tạo mã định danh khách hàng để trải nghiệm các gian hàng, điểm check-in & tính năng AI tại lễ hội.</p>
+                </div>
+
+                <!-- Form đăng ký -->
+                <div id="registerFormContainer">
+                    <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-gray-700 mb-1" data-i18n="lbl_fullname">Họ và tên *</label>
+                            <input type="text" id="regName" required class="w-full px-4 py-2 border border-pink-200 rounded-xl focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm" placeholder="Nguyễn Văn A">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs sm:text-sm font-bold text-gray-700 mb-1" data-i18n="lbl_gender">Giới tính *</label>
+                                <select id="regGender" class="w-full px-4 py-2 border border-pink-200 rounded-xl focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm bg-white">
+                                    <option value="Nam">Nam</option>
+                                    <option value="Nữ">Nữ</option>
+                                    <option value="Khác">Khác</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs sm:text-sm font-bold text-gray-700 mb-1" data-i18n="lbl_birthyear">Năm sinh *</label>
+                                <input type="number" id="regBirth" required min="1950" max="2026" class="w-full px-4 py-2 border border-pink-200 rounded-xl focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm" placeholder="2000">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs sm:text-sm font-bold text-gray-700 mb-1" data-i18n="lbl_phone">Số điện thoại *</label>
+                                <input type="tel" id="regPhone" required class="w-full px-4 py-2 border border-pink-200 rounded-xl focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm" placeholder="0901234567">
+                            </div>
+                            <div>
+                                <label class="block text-xs sm:text-sm font-bold text-gray-700 mb-1" data-i18n="lbl_email">Email nhận vé điện tử *</label>
+                                <input type="email" id="regEmail" required class="w-full px-4 py-2 border border-pink-200 rounded-xl focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm" placeholder="example@gmail.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-gray-700 mb-1" data-i18n="lbl_username">Tên đăng nhập *</label>
+                            <input type="text" id="regUser" required class="w-full px-4 py-2 border border-pink-200 rounded-xl focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm" placeholder="user_sakura">
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-gray-700 mb-1" data-i18n="lbl_password">Mật khẩu *</label>
+                            <input type="password" id="regPass" required class="w-full px-4 py-2 border border-pink-200 rounded-xl focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm" placeholder="••••••••">
+                        </div>
+                        
+                        <!-- Mã định danh tự động sinh -->
+                        <div class="bg-pink-50 p-3 rounded-xl border border-pink-100 flex items-center justify-between">
+                            <div>
+                                <p class="text-[10px] text-pink-600 font-extrabold tracking-wider uppercase" data-i18n="lbl_assigned_id">MÃ ĐỊNH DANH ĐƯỢC CẤP</p>
+                                <p id="assignedCodeDisplay" class="text-xl font-mono font-black text-pink-700 tracking-widest mt-0.5">SAKURA-9923</p>
+                            </div>
+                            <button type="button" onclick="generateNewUniqueCode()" class="p-2 hover:bg-pink-100 rounded-full text-pink-600 transition-colors" title="Đổi mã mới">
+                                <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 bg-pink-600 hover:bg-pink-700 text-white font-extrabold rounded-xl shadow-md hover:shadow-lg transition-all" data-i18n="btn_register_submit">
+                            Đăng Ký & Nhận Vé Ngay
+                        </button>
+                    </form>
+
+                    <p class="text-center text-xs text-gray-500 mt-4">
+                        <span data-i18n="auth_has_account">Đã có tài khoản?</span> 
+                        <button onclick="toggleAuthForm(false)" class="text-pink-600 font-bold hover:underline" data-i18n="btn_goto_login">Đăng nhập</button>
+                    </p>
+                </div>
+
+                <!-- Form đăng nhập -->
+                <div id="loginFormContainer" class="hidden">
+                    <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-gray-700 mb-1" data-i18n="lbl_username">Tên đăng nhập</label>
+                            <input type="text" id="logUser" required class="w-full px-4 py-2 border border-pink-200 rounded-xl focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm" placeholder="user_sakura">
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-gray-700 mb-1" data-i18n="lbl_password">Mật khẩu</label>
+                            <input type="password" id="logPass" required class="w-full px-4 py-2 border border-pink-200 rounded-xl focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm" placeholder="••••••••">
+                        </div>
+
+                        <button type="submit" class="w-full py-3 bg-pink-600 hover:bg-pink-700 text-white font-extrabold rounded-xl shadow-md hover:shadow-lg transition-all" data-i18n="btn_login_submit">
+                            Đăng Nhập
+                        </button>
+                    </form>
+
+                    <p class="text-center text-xs text-gray-500 mt-4">
+                        <span data-i18n="auth_no_account">Chưa có tài khoản?</span> 
+                        <button onclick="toggleAuthForm(true)" class="text-pink-600 font-bold hover:underline" data-i18n="btn_goto_register">Đăng ký mới</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 2: HOME (TRANG CHỦ) ================= -->
+        <div id="page-home" class="app-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-rose-500 via-pink-500 to-purple-600 text-white px-6 py-12 sm:px-12 sm:py-20 shadow-xl mb-12">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-pink-300/45 via-transparent to-transparent"></div>
+                <div class="relative max-w-3xl z-10">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs sm:text-sm font-extrabold uppercase tracking-widest text-white mb-4 animate-pulse">
+                        🎟️ <span data-i18n="hero_badge">VÀO CỬA MIỄN PHÍ</span>
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-4" data-i18n="hero_title">
+                        LỄ HỘI HOA ANH ĐÀO GIGAMALL 2026 <br>
+                        <span class="text-yellow-300">“CUNG ĐƯỜNG VÀNG SAKURA”</span>
+                    </h1>
+                    <p class="text-sm sm:text-lg text-rose-500/10 text-white/95 leading-relaxed font-semibold mb-6" data-i18n="hero_desc">
+                        Sự kiện văn hóa Nhật Bản được mong chờ nhất năm tại TTTM Gigamall. Hứa hẹn mang đến một không gian rực rỡ, kết hợp giữa truyền thống huyền ảo và công nghệ tương lai đỉnh cao!
+                    </p>
+                    <div class="flex flex-wrap gap-4 text-xs sm:text-sm font-bold bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/20 inline-block">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="calendar" class="w-5 h-5 text-yellow-300"></i>
+                            <span data-i18n="hero_time">Thời gian: 21/03 – 03/05/2026</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-yellow-300"></i>
+                            <span data-i18n="hero_location">Địa điểm: Sảnh Phạm Văn Đồng – TTTM Gigamall</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Lễ hội -->
+            <section class="mb-12">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-pink-700 text-center mb-8" data-i18n="timeline_title">Lịch trình Lễ Hội & Workshop</h2>
+                <p class="text-center text-sm text-gray-500 -mt-6 mb-8" data-i18n="timeline_subtitle">Vui lòng nhấp vào từng mốc thời gian để khám phá các hoạt động đặc sắc</p>
+
+                <!-- 4 Đợt Timeline lớn -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                    <button onclick="showTimelinePhase(1)" id="btnPhase1" class="phase-btn p-4 rounded-2xl glass-card border-2 border-pink-400 text-left hover:shadow-md transition-all">
+                        <span class="text-xs font-bold text-pink-600 block">Đợt 1 (21/03 - 29/03)</span>
+                        <span class="font-extrabold text-gray-800 text-sm block mt-1">LỄ HỘI NGẮM HOA SAKURA HANAMI</span>
+                    </button>
+                    <button onclick="showTimelinePhase(2)" id="btnPhase2" class="phase-btn p-4 rounded-2xl glass-card border-2 border-transparent text-left hover:shadow-md transition-all">
+                        <span class="text-xs font-bold text-pink-600 block">Đợt 2 (30/03 - 12/04)</span>
+                        <span class="font-extrabold text-gray-800 text-sm block mt-1">LỄ HỘI ẨM THỰC NHẬT BẢN</span>
+                    </button>
+                    <button onclick="showTimelinePhase(3)" id="btnPhase3" class="phase-btn p-4 rounded-2xl glass-card border-2 border-transparent text-left hover:shadow-md transition-all">
+                        <span class="text-xs font-bold text-pink-600 block">Đợt 3 (13/04 - 27/04)</span>
+                        <span class="font-extrabold text-gray-800 text-sm block mt-1">LỄ HỘI VĂN HÓA NHẬT</span>
+                    </button>
+                    <button onclick="showTimelinePhase(4)" id="btnPhase4" class="phase-btn p-4 rounded-2xl glass-card border-2 border-transparent text-left hover:shadow-md transition-all">
+                        <span class="text-xs font-bold text-pink-600 block">Đợt 4 (28/04 - 03/05)</span>
+                        <span class="font-extrabold text-gray-800 text-sm block mt-1">NHẬT BẢN HI-TECH TƯƠNG LAI</span>
+                    </button>
+                </div>
+
+                <!-- Danh sách các hoạt động nhỏ theo đợt -->
+                <div id="timelineActivitiesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Sẽ render động qua javascript -->
+                </div>
+            </section>
+
+            <!-- Khuyến nghị Hoạt động Đề Xuất dựa trên sở thích (AI gợi ý) -->
+            <section class="mb-12 bg-pink-50 p-6 sm:p-8 rounded-3xl border border-pink-100">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-pink-700 flex items-center gap-2">
+                            <span>✨</span> <span data-i18n="recom_title">AI Đề Xuất Hoạt Động Cho Bạn</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-1" data-i18n="recom_subtitle">Dựa vào độ tuổi, giới tính và thời gian tham gia của bạn</p>
+                    </div>
+                </div>
+                <div id="aiRecommendationsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Sẽ render động qua JS -->
+                </div>
+            </section>
+
+            <!-- Chia sẻ / Đánh giá của khách hàng -->
+            <section class="mb-12">
+                <h3 class="text-2xl font-extrabold text-pink-700 text-center mb-8" data-i18n="reviews_title">Cảm Nghĩ Của Khách Tham Quan</h3>
+                
+                <!-- List 5 review mẫu sẵn -->
+                <div id="reviewsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Đổ dữ liệu từ JS -->
+                </div>
+
+                <!-- Form gửi đánh giá (Không hỏi họ tên, chỉ hỏi cảm nghĩ + rating) -->
+                <div class="glass-card max-w-2xl mx-auto rounded-2xl p-6 sm:p-8 border border-pink-100">
+                    <h4 class="text-lg font-bold text-gray-800 mb-4 text-center" data-i18n="review_form_title">Chia Sẻ Cảm Nghĩ Của Bạn</h4>
+                    <form id="addReviewForm" onsubmit="handleNewReview(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-gray-700 mb-2" data-i18n="lbl_rating">Mức độ hài lòng của bạn *</label>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="setRating(1)" class="star-btn text-2xl text-yellow-400">★</button>
+                                <button type="button" onclick="setRating(2)" class="star-btn text-2xl text-yellow-400">★</button>
+                                <button type="button" onclick="setRating(3)" class="star-btn text-2xl text-yellow-400">★</button>
+                                <button type="button" onclick="setRating(4)" class="star-btn text-2xl text-yellow-400">★</button>
+                                <button type="button" onclick="setRating(5)" class="star-btn text-2xl text-yellow-400">★</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-gray-700 mb-1" data-i18n="lbl_review_content">Nội dung đánh giá & cảm nghĩ *</label>
+                            <textarea id="reviewText" required rows="3" class="w-full px-4 py-2 border border-pink-200 rounded-xl focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm" placeholder="Nhập cảm nhận của bạn về không gian hoa anh đào..."></textarea>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[10px] sm:text-xs font-bold text-gray-600 mb-1" data-i18n="lbl_ward">Phường/Xã (ở TP.HCM)</label>
+                                <input type="text" id="reviewWard" required class="w-full px-3 py-1.5 border border-pink-200 rounded-lg text-xs" placeholder="Hiệp Bình Chánh">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] sm:text-xs font-bold text-gray-600 mb-1" data-i18n="lbl_age_input">Tuổi</label>
+                                <input type="number" id="reviewAge" required class="w-full px-3 py-1.5 border border-pink-200 rounded-lg text-xs" placeholder="25">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] sm:text-xs font-bold text-gray-600 mb-1" data-i18n="lbl_gender_input">Giới tính</label>
+                                <select id="reviewGender" class="w-full px-3 py-1.5 border border-pink-200 rounded-lg text-xs bg-white">
+                                    <option value="Nam">Nam</option>
+                                    <option value="Nữ">Nữ</option>
+                                    <option value="Khác">Khác</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full py-2.5 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-xl shadow-md transition-all" data-i18n="btn_send_review">
+                            Gửi Cảm Nghĩ
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- ================= PAGE 3: ACTIVITY DETAIL & PAYMENT (CHI TIẾT HOẠT ĐỘNG + THANH TOÁN) ================= -->
+        <div id="page-activity-detail" class="app-page max-w-4xl mx-auto px-4 py-12">
+            <button onclick="navigateTo('home')" class="mb-6 flex items-center gap-2 text-pink-600 font-bold hover:underline">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Quay lại trang chủ
+            </button>
+            <div id="activityDetailContent" class="glass-card rounded-3xl p-6 sm:p-8 border border-pink-200">
+                <!-- Sẽ render động qua JS -->
+            </div>
+        </div>
+
+        <!-- ================= PAGE 4: GAME MAP & BOOTH CHECK-IN (BẢN ĐỒ LỄ HỘI) ================= -->
+        <div id="page-game" class="app-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-pink-700" data-i18n="map_title">BẢN ĐỒ SỰ KIỆN TƯƠNG TÁC</h2>
+                <p class="text-sm text-gray-500 mt-1" data-i18n="map_subtitle">Nhấn trực tiếp vào các gian hàng trên bản đồ hoặc danh sách bên dưới để check-in và nhận quà!</p>
+            </div>
+
+            <!-- Tiến trình Check-in tổng -->
+            <div class="glass-card max-w-xl mx-auto p-4 rounded-2xl mb-8 border border-pink-100 flex items-center justify-between">
+                <div>
+                    <h4 class="font-extrabold text-pink-700 text-sm" data-i18n="checkin_progress_title">Tiến trình check-in của bạn</h4>
+                    <p class="text-xs text-gray-500 mt-0.5" id="checkinProgressLabel">Đã check-in: 0 / 10 gian hàng</p>
+                </div>
+                <div class="w-1/2 bg-pink-100 rounded-full h-3 overflow-hidden">
+                    <div id="checkinProgressBar" class="bg-pink-600 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Layout Bản đồ và Danh sách -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Sơ đồ sự kiện (Render theo sơ đồ HTML yêu cầu) -->
+                <div class="lg:col-span-6 flex justify-center">
+                    <div class="page max-w-full relative shadow-xl rounded-3xl" style="width: 520px; background: #ffd0dc; padding: 40px 20px; border-left: 2px dashed #db2777; border-right: 2px dashed #db2777;">
+                        <div class="absolute right-[-15px] top-[40%] text-pink-600 font-extrabold tracking-widest text-xs" style="transform: rotate(90deg);">Giga Mall</div>
+                        <div class="text-center mb-4">
+                            <h3 class="text-pink-700 font-extrabold text-xl sm:text-2xl uppercase">Lễ Hội Hoa Anh Đào</h3>
+                            <p class="text-pink-600 font-bold text-xs">GIGAMALL SƠ ĐỒ SỰ KIỆN</p>
+                        </div>
+                        <div class="map bg-pink-100 border-2 border-pink-400 rounded-2xl p-4">
+                            <!-- Cổng vào -->
+                            <button onclick="viewBooth(11)" class="w-full bg-purple-500 hover:bg-purple-600 text-white font-extrabold border-2 border-purple-700 rounded-lg py-3 text-center mb-4 block transition-transform hover:scale-102">
+                                Cổng vào Lễ Hội
+                            </button>
+                            
+                            <!-- Xem Cosplay / Sân khấu -->
+                            <div class="grid grid-cols-12 gap-3 mb-4">
+                                <button onclick="viewBooth(12)" class="col-span-8 bg-red-500 hover:bg-red-600 text-white font-extrabold border-2 border-red-700 rounded-lg py-2 text-center text-xs transition-transform hover:scale-102">
+                                    Khu vực xem Cosplay / Âm nhạc
+                                </button>
+                                <button onclick="viewBooth(13)" class="col-span-4 bg-red-600 hover:bg-red-700 text-white font-extrabold border-2 border-red-800 rounded-lg py-2 text-center text-xs transition-transform hover:scale-102">
+                                    Sân khấu
+                                </button>
+                            </div>
+
+                            <div class="flex gap-4">
+                                <!-- Grid các gian hàng và workshop -->
+                                <div class="grid grid-cols-2 gap-3 flex-1">
+                                    <button onclick="navigateTo('yukata')" class="bg-yellow-400 hover:bg-yellow-500 text-pink-800 font-extrabold border-2 border-yellow-600 rounded-xl p-2 h-20 text-center text-xs flex flex-col justify-center items-center transition-transform hover:scale-102">
+                                        <span>Khu vực thuê Yukata</span>
+                                        <span class="text-[10px] text-pink-600">(AI Kiosk)</span>
+                                    </button>
+                                    <button onclick="viewBooth(1)" class="bg-yellow-400 hover:bg-yellow-500 text-pink-800 font-extrabold border-2 border-yellow-600 rounded-xl p-2 h-20 text-center text-xs flex flex-col justify-center items-center transition-transform hover:scale-102">
+                                        <span>Khu check-in</span>
+                                        <span class="text-[10px] text-green-600">(Free)</span>
+                                    </button>
+                                    <button onclick="viewBooth(2)" class="bg-yellow-400 hover:bg-yellow-500 text-pink-800 font-extrabold border-2 border-yellow-600 rounded-xl p-2 h-20 text-center text-xs flex flex-col justify-center items-center transition-transform hover:scale-102">
+                                        Finger Math
+                                    </button>
+                                    <button onclick="viewBooth(3)" class="bg-yellow-400 hover:bg-yellow-500 text-pink-800 font-extrabold border-2 border-yellow-600 rounded-xl p-2 h-20 text-center text-xs flex flex-col justify-center items-center transition-transform hover:scale-102">
+                                        Quầy thức ăn
+                                    </button>
+                                    <button onclick="viewBooth(4)" class="bg-yellow-400 hover:bg-yellow-500 text-pink-800 font-extrabold border-2 border-yellow-600 rounded-xl p-2 h-20 text-center text-xs flex flex-col justify-center items-center transition-transform hover:scale-102">
+                                        Quà lưu niệm
+                                    </button>
+                                    <button onclick="viewBooth(5)" class="bg-yellow-400 hover:bg-yellow-500 text-pink-800 font-extrabold border-2 border-yellow-600 rounded-xl p-2 h-20 text-center text-xs flex flex-col justify-center items-center transition-transform hover:scale-102">
+                                        Quầy quần áo
+                                    </button>
+                                    <button onclick="viewBooth(6)" class="bg-yellow-400 hover:bg-yellow-500 text-pink-800 font-extrabold border-2 border-yellow-600 rounded-xl p-2 h-20 text-center text-xs flex flex-col justify-center items-center transition-transform hover:scale-102">
+                                        Tháp sáng tạo
+                                    </button>
+                                    <button onclick="viewBooth(7)" class="bg-yellow-400 hover:bg-yellow-500 text-pink-800 font-extrabold border-2 border-yellow-600 rounded-xl p-2 h-20 text-center text-xs flex flex-col justify-center items-center transition-transform hover:scale-102">
+                                        Workshop Matcha
+                                    </button>
+                                    <button onclick="viewBooth(8)" class="bg-yellow-400 hover:bg-yellow-500 text-pink-800 font-extrabold border-2 border-yellow-600 rounded-xl p-2 h-20 text-center text-xs flex flex-col justify-center items-center transition-transform hover:scale-102">
+                                        Nặn đất sét
+                                    </button>
+                                    <button onclick="viewBooth(9)" class="bg-yellow-400 hover:bg-yellow-500 text-pink-800 font-extrabold border-2 border-yellow-600 rounded-xl p-2 h-20 text-center text-xs flex flex-col justify-center items-center transition-transform hover:scale-102">
+                                        Quầy trò chơi
+                                    </button>
+                                </div>
+                                
+                                <!-- Khu vực Nhà Ma dọc -->
+                                <button onclick="navigateTo('haunted')" class="w-16 bg-cyan-400 hover:bg-cyan-500 text-cyan-900 font-extrabold border-2 border-cyan-600 rounded-xl text-center text-sm flex items-center justify-center transition-transform hover:scale-102" style="writing-mode: vertical-rl; transform: rotate(180deg);">
+                                    👻 Khu vực Nhà Ma Huyết Anh Đào
+                                </button>
+                            </div>
+
+                            <!-- Thêm block nhà ma ngang ở dưới theo sơ đồ -->
+                            <button onclick="navigateTo('haunted')" class="w-full bg-cyan-400 hover:bg-cyan-500 text-cyan-900 font-extrabold border-2 border-cyan-600 rounded-xl py-3 mt-4 text-center text-sm block transition-transform hover:scale-102">
+                                👻 Khu vực Nhà Ma (Cổng hầm bí mật)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danh sách gian hàng -->
+                <div class="lg:col-span-6 space-y-4 max-h-[600px] overflow-y-auto pr-2">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Danh sách Gian hàng & Check-in</h3>
+                    <div id="boothsList" class="space-y-4">
+                        <!-- Đổ dữ liệu từ JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 5: BOOTH DETAIL (CHI TIẾT GIAN HÀNG) ================= -->
+        <div id="page-booth-detail" class="app-page max-w-4xl mx-auto px-4 py-12">
+            <button onclick="navigateTo('game')" class="mb-6 flex items-center gap-2 text-pink-600 font-bold hover:underline">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Quay lại Sơ đồ lễ hội
+            </button>
+            <div id="boothDetailContent" class="glass-card rounded-3xl p-6 sm:p-8 border border-pink-200">
+                <!-- Sẽ render động qua JS -->
+            </div>
+        </div>
+
+        <!-- ================= PAGE 6: YUKATA EXPERIENCE (TRẢI NGHIỆM YUKATA) ================= -->
+        <div id="page-yukata" class="app-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center mb-8">
+                <span class="text-4xl">👘</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-pink-700 mt-2" data-i18n="yukata_title">TRẢI NGHIỆM YUKATA TRUYỀN THUYẾT</h2>
+                <p class="text-sm text-gray-500 mt-1" data-i18n="yukata_subtitle">Chọn thiết kế may riêng trước sự kiện hoặc thuê thử tại Kiosk AI của lễ hội</p>
+            </div>
+
+            <!-- Tab Switcher bên trong trang Yukata -->
+            <div class="flex justify-center border-b border-pink-200 mb-8 max-w-md mx-auto">
+                <button onclick="switchYukataTab('design')" id="btnYukataDesign" class="flex-1 py-3 text-center border-b-2 border-pink-600 font-extrabold text-pink-600 text-sm sm:text-base">
+                    Design Your Yukata
+                </button>
+                <button onclick="switchYukataTab('rent')" id="btnYukataRent" class="flex-1 py-3 text-center border-b-2 border-transparent text-gray-500 font-bold text-sm sm:text-base">
+                    Rent Your Yukata
+                </button>
+            </div>
+
+            <!-- TAB 1: DESIGN YOUR YUKATA (Tự thiết kế may riêng) -->
+            <div id="yukataTab-design" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-6 bg-white rounded-3xl p-6 border border-pink-100 shadow-md">
+                    <h3 class="text-lg sm:text-xl font-bold text-pink-700 mb-4 flex items-center gap-2">
+                        <i data-lucide="palette" class="w-5 h-5"></i> Cấu hình thiết kế Yukata của bạn
+                    </h3>
+                    
+                    <form id="yukataDesignForm" onsubmit="handleSaveYukataDesign(event)" class="space-y-4">
+                        <!-- Chọn độc lập Upload Bản vẽ hoặc tự config -->
+                        <div class="bg-pink-50 p-4 rounded-xl border border-pink-100 space-y-3">
+                            <span class="text-xs font-bold text-pink-600 block uppercase tracking-wider">Mục 1: Tải lên bản vẽ (Nếu có - Không bắt buộc)</span>
+                            <input type="file" id="yukataSketch" accept="image/*" onchange="previewUploadedImage(this, 'sketchPreview')" class="w-full text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-pink-100 file:text-pink-700 hover:file:bg-pink-200">
+                            <img id="sketchPreview" class="hidden max-h-40 object-contain rounded-lg border-2 border-dashed border-pink-300 mx-auto" />
+                        </div>
+
+                        <div class="space-y-3">
+                            <span class="text-xs font-bold text-gray-700 block uppercase tracking-wider">Mục 2: Tự chọn thông số thiết kế</span>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-600 mb-1">Màu chủ đạo Yukata</label>
+                                    <select id="ydColor" onchange="updateYukataLivePreview()" class="w-full p-2 border border-pink-200 rounded-lg text-xs bg-white">
+                                        <option value="Hồng phấn Cherry">Hồng phấn Cherry</option>
+                                        <option value="Xanh lam sóng biển">Xanh lam sóng biển</option>
+                                        <option value="Tím mận huyền bí">Tím mận huyền bí</option>
+                                        <option value="Đen nhám truyền thống">Đen nhám truyền thống</option>
+                                        <option value="Trắng tuyết tinh khôi">Trắng tuyết tinh khôi</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-600 mb-1">Màu đai lưng (Obi)</label>
+                                    <select id="ydObi" onchange="updateYukataLivePreview()" class="w-full p-2 border border-pink-200 rounded-lg text-xs bg-white">
+                                        <option value="Đỏ cam mặt trời">Đỏ cam mặt trời</option>
+                                        <option value="Vàng mù tạt">Vàng mù tạt</option>
+                                        <option value="Xanh ngọc bích">Xanh ngọc bích</option>
+                                        <option value="Tím hoa Lavender">Tím hoa Lavender</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-600 mb-1">Trang phục lót trong</label>
+                                    <select id="ydInner" onchange="updateYukataLivePreview()" class="w-full p-2 border border-pink-200 rounded-lg text-xs bg-white">
+                                        <option value="Màu Trắng mộc">Màu Trắng mộc</option>
+                                        <option value="Màu Kem sữa">Màu Kem sữa</option>
+                                        <option value="Không có lót">Không có lót (Mặc trực tiếp)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-600 mb-1">Họa tiết trên vải</label>
+                                    <select id="ydPattern" onchange="updateYukataLivePreview()" class="w-full p-2 border border-pink-200 rounded-lg text-xs bg-white">
+                                        <option value="Hoa anh đào bay rơi">Hoa anh đào bay rơi</option>
+                                        <option value="Cánh hạc trắng thanh tao">Cánh hạc trắng thanh tao</option>
+                                        <option value="Sóng nước Seigaiha cổ cổ">Sóng nước Seigaiha cổ cổ</option>
+                                        <option value="Quạt giấy truyền thống">Quạt giấy truyền thống</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-gray-600 mb-1">Chất liệu vải may</label>
+                                <select id="ydFabric" onchange="updateYukataLivePreview()" class="w-full p-2 border border-pink-200 rounded-lg text-xs bg-white">
+                                    <option value="Vải Linen tự nhiên thoáng mát">Vải Linen tự nhiên thoáng mát</option>
+                                    <option value="Vải Cotton Nhật cao cấp mềm mịn">Vải Cotton Nhật cao cấp mềm mịn</option>
+                                    <option value="Lụa Satin sang trọng, bóng bẩy">Lụa Satin sang trọng, bóng bẩy</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="bg-yellow-50 p-3 rounded-xl border border-yellow-200 text-xs text-yellow-800">
+                            📌 <strong>Giá may đo thủ công trọn gói:</strong> 750.000 VND <br>
+                            ⏳ <strong>Thời gian bàn giao:</strong> Trước khi lễ hội diễn ra (Giao tận nhà hoặc nhận tại Gigamall).
+                        </div>
+
+                        <!-- Button gửi thiết kế & May đồ -->
+                        <div class="flex gap-3">
+                            <button type="submit" class="flex-1 py-3 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-xl shadow-md transition-all">
+                                Lưu Thiết Kế May Đo
+                            </button>
+                            <button type="button" onclick="contactBtcYukata()" class="py-3 px-4 bg-yellow-500 hover:bg-yellow-600 text-white font-bold rounded-xl shadow-md transition-all">
+                                Liên hệ BTC May Gấp
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            <!-- TAB 2: RENT YOUR YUKATA (Thuê trực tiếp tại Lễ hội) -->
+            <div id="yukataTab-rent" class="hidden space-y-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Kiosk AI ghép đồ giả lập -->
+                    <div class="lg:col-span-6 bg-white rounded-3xl p-6 border border-pink-100 shadow-md">
+                        <div class="flex items-center gap-2 text-purple-700 font-extrabold text-lg mb-4">
+                            <span class="text-xl">🤖</span>
+                            <h4>KIOSK AI GỢI Ý & GHÉP VẢI YUKATA</h4>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4">Tải lên chân dung cận mặt của bạn. Công nghệ Kiosk AI sẽ quét ngũ quan và tự động đề xuất, ghép thử bộ Yukata có màu sắc và họa tiết phù hợp nhất với thần thái của bạn!</p>
+                        
+                        <div class="space-y-4">
+                            <div class="border-2 border-dashed border-pink-300 rounded-2xl p-6 text-center bg-pink-50/55">
+                                <input type="file" id="aiFaceScan" accept="image/*" onchange="runAiFaceScan(this)" class="hidden">
+                                <label for="aiFaceScan" class="cursor-pointer block space-y-2">
+                                    <i data-lucide="upload-cloud" class="w-10 h-10 text-pink-500 mx-auto"></i>
+                                    <span class="text-xs font-bold text-pink-700 block">Bấm để tải ảnh chân dung lên</span>
+                                    <span class="text-[10px] text-gray-400 block">(Tải trực tiếp từ điện thoại/laptop)</span>
+                                </label>
+                            </div>
+
+                            <div id="aiScanLoading" class="hidden flex items-center justify-center gap-2 py-4">
+                                <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-pink-600"></div>
+                                <span class="text-xs font-bold text-pink-700">AI Kiosk đang phân tích khuôn mặt...</span>
+                            </div>
+
+                            <div id="aiScanResult" class="hidden bg-pink-50 p-4 rounded-xl border border-pink-100 animate-fade-in text-sm">
+                                <p class="text-green-700 font-bold flex items-center gap-1">
+                                    <i data-lucide="check-circle" class="w-4 h-4"></i> Phân tích hoàn tất!
+                                </p>
+                                <p class="mt-2 text-gray-700" id="aiFaceSuggestText">
+                                    <!-- Sẽ đổ text AI gợi ý -->
+                                </p>
+                                <div class="mt-3 p-3 bg-white rounded-lg border border-pink-100 text-xs">
+                                    <span class="font-extrabold text-pink-600 block mb-1">Gói Thuê Đề Xuất:</span>
+                                    Gói Thuê Đồ Truyền Thống dạo phố tự do (Giá 50.000 VND / giờ) tại quầy Mystical Yukata Shop.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hướng dẫn mặc đồ truyền thống & Video Youtube -->
+                    <div class="lg:col-span-6 bg-white rounded-3xl p-6 border border-pink-100 shadow-md flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-lg mb-4">HƯỚNG DẪN MẶC YUKATA TRUYỀN THỐNG CHUẨN NHẬT</h4>
+                            <div class="space-y-4 text-xs text-gray-600 leading-relaxed mb-6">
+                                <p>1. <strong>Mặc lớp lót (Hadajuban):</strong> Giúp thấm hút mồ hôi tốt hơn dưới thời tiết lễ hội năng động.</p>
+                                <p>2. <strong>Quy tắc vạt áo:</strong> Hãy đảm bảo luôn xếp vạt <strong>Trái đè lên Phải</strong> (Quy tắc người sống, vạt phải đè trái chỉ dùng cho tang lễ).</p>
+                                <p>3. <strong>Căn chỉnh độ dài:</strong> Kéo gấu áo cao ngang mắt cá chân, cố định bằng dây đai mỏng Koshihimo.</p>
+                                <p>4. <strong>Thắt đai Obi:</strong> Thắt vòng đai quanh eo, cố định nơ hình bướm ở phía sau lưng.</p>
+                            </div>
+                        </div>
+
+                        <!-- Video hướng dẫn Youtube -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="rounded-xl overflow-hidden shadow">
+                                <span class="bg-blue-600 text-white font-extrabold text-[10px] px-2 py-1 block text-center">Hướng dẫn Yukata Nam</span>
+                                <iframe class="w-full h-32" src="https://www.youtube.com/embed/pmtD-MYZRcg" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                            <div class="rounded-xl overflow-hidden shadow">
+                                <span class="bg-pink-600 text-white font-extrabold text-[10px] px-2 py-1 block text-center">Hướng dẫn Yukata Nữ</span>
+                                <iframe class="w-full h-32" src="https://www.youtube.com/embed/Ce7Duxhrzew" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 7: HAUNTED HOUSE (NHÀ MA HUYẾT ANH ĐÀO) ================= -->
+        <div id="page-haunted" class="app-page max-w-4xl mx-auto px-4 py-8">
+            <div class="bg-zinc-950 text-gray-100 rounded-3xl overflow-hidden border border-red-500/30 shadow-2xl">
+                <!-- Banner ghê rợn -->
+                <div class="h-64 sm:h-80 bg-cover bg-center flex items-end relative" style="background-image: linear-gradient(to top, rgba(9, 9, 11, 1), rgba(9, 9, 11, 0.2)), url('https://images.unsplash.com/photo-1509248961158-e54f6934749c?q=80&w=1000&auto=format&fit=crop');">
+                    <div class="p-6 sm:p-8 w-full">
+                        <span class="inline-flex items-center gap-1 px-3 py-1 bg-red-600 text-white font-extrabold text-xs uppercase tracking-widest rounded-full mb-3 animate-pulse">
+                            🚨 TRẢI NGHIỆM KINH DỊ ĐỘC QUYỀN
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-red-500 tracking-wide">LỜI NGUYỀN HUYẾT ANH ĐÀO: CHỒNG CỦA TÔI ĐÂU?</h2>
+                    </div>
+                </div>
+
+                <!-- Cốt truyện & Mô tả -->
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-red-400 mb-2 border-b border-zinc-800 pb-2">Hồi Ức Đau Thương (Năm 1944-1945)</h3>
+                        <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                            Vào những năm tháng khốc liệt cuối Thế chiến thứ II, người chồng Kazuo phải tạm biệt người vợ hiền Chiyo và đứa con thơ lên chiến trường Thái Bình Dương rực lửa. Ở lại quê nhà dưới bom đạn đói nghèo, Chiyo mòn mỏi chờ đợi. Đầu năm 1945, một bức thư báo tử nhầm lẫn khủng khiếp được gửi về làng. Tuyệt vọng khôn cùng, vào một đêm anh đào rực nở, Chiyo đã treo cổ tự vẫn bên cây anh đào cổ thụ sau vườn. Đứa con nhỏ cũng sớm qua đời sau đó. 
+                        </p>
+                        <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mt-3">
+                            Khi chiến tranh kết thúc, Kazuo lành lặn trở về thì gia đình đã tan nát. Cây anh đào cổ thụ hút máu và oán hận nay trổ bông màu đỏ thẫm rợn người. Linh hồn Chiyo mắc kẹt tại khoảnh khắc nhận tin dữ, hằng đêm bồng đứa con đỏ hỏn đi lang thang gào khóc: <span class="text-red-500 font-extrabold italic">"Chồng của tôi đâu...?"</span>
+                        </p>
+                        <p class="text-xs sm:text-sm text-red-400 font-bold mt-4">
+                            👉 Bạn sẽ hóa thân thành người bưu tá trẻ năm xưa giao nhầm thư báo tử, mang theo nỗi dằn vặt khôn nguôi quay lại ngôi nhà hoang rùng rợn này nhằm hóa giải oán oán linh, giúp Chiyo siêu thoát.
+                        </p>
+                    </div>
+
+                    <!-- Luật chơi & Kết cục -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-zinc-900 p-4 rounded-xl border border-zinc-800">
+                        <div>
+                            <h4 class="font-extrabold text-sm text-red-500 mb-2">Thông tin & Luật sinh tồn</h4>
+                            <ul class="text-xs text-zinc-400 space-y-2">
+                                <li>⏱️ <strong>Thời lượng:</strong> 8-10 phút / lượt chơi.</li>
+                                <li>👥 <strong>Quy mô:</strong> Nhóm 3-5 người hoặc cặp đôi.</li>
+                                <li>🚫 <strong>Cấm kỵ:</strong> Không dùng đèn flash, không chạm vào diễn viên, không bỏ chạy hỗn loạn.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-sm text-red-500 mb-2">Hệ thống 3 Kết Cục (Tương tác thực)</h4>
+                            <ul class="text-xs text-zinc-400 space-y-2">
+                                <li>💀 <strong>Bad End:</strong> Trả lời sai/Bỏ chạy - Bị oán linh nhốt mãi trong đêm tăm tối.</li>
+                                <li>🌸 <strong>True End:</strong> Giao thư đúng sự thật - Hóa giải thành công, hoa đào rụng yên bình.</li>
+                                <li>✨ <strong>Secret End:</strong> Tìm ra kỷ vật giấu kín của Kazuo - Gia đình đoàn tụ dưới suối vàng.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Đăng ký vé nhà ma -->
+                    <div class="bg-red-950/40 p-6 rounded-2xl border border-red-900/50 space-y-4">
+                        <h4 class="font-bold text-red-400 text-lg">Đặt Vé Trực Tuyến Hóa Giải Oán Linh</h4>
+                        
+                        <form id="hauntedRegisterForm" onsubmit="handleHauntedRegister(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-300 mb-1">Hình thức tham gia *</label>
+                                    <select id="hTicketType" onchange="updateHauntedPrice()" class="w-full p-2 bg-zinc-900 border border-zinc-700 rounded-lg text-xs text-white">
+                                        <option value="nhom">Gói Nhóm (3-5 người) - 50.000 VND</option>
+                                        <option value="capdoi">Gói Cặp Đôi - 65.000 VND</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-300 mb-1">Số lượng vé đặt *</label>
+                                    <input type="number" id="hQuantity" min="1" max="10" value="1" onchange="updateHauntedPrice()" class="w-full p-2 bg-zinc-900 border border-zinc-700 rounded-lg text-xs text-white">
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-zinc-900 rounded-xl">
+                                <span class="text-sm font-bold text-zinc-300">Tổng thanh toán:</span>
+                                <span id="hTotalPrice" class="text-xl font-extrabold text-red-500">50.000 VND</span>
+                            </div>
+
+                            <button type="submit" class="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-extrabold rounded-xl transition-all shadow-lg hover:shadow-red-500/20">
+                                Xác Nhận Đăng Ký Đột Nhập Nhà Ma
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 8: COMMUNITY (CỘNG ĐỒNG MANGA & COSPLAY) ================= -->
+        <div id="page-community" class="app-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center mb-8">
+                <span class="text-4xl">🌟</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-pink-700 mt-2">CỘNG ĐỒNG SAKURA & ANIME</h2>
+                <p class="text-sm text-gray-500 mt-1">Bình chọn Manga One-shot tại Tháp Sáng Tạo và cuộc thi hóa trang Cosplay rực rỡ</p>
+            </div>
+
+            <!-- Tab cộng đồng nhỏ -->
+            <div class="flex justify-center border-b border-pink-200 mb-8 max-w-md mx-auto">
+                <button onclick="switchCommunitySub('manga')" id="btnSubManga" class="flex-1 py-2 text-center border-b-2 border-pink-600 font-extrabold text-pink-600 text-sm">
+                    Cộng đồng Manga
+                </button>
+                <button onclick="switchCommunitySub('cosplay')" id="btnSubCosplay" class="flex-1 py-2 text-center border-b-2 border-transparent text-gray-500 font-bold text-sm">
+                    Cuộc thi Cosplay
+                </button>
+            </div>
+
+            <!-- SUB-TAB 1: MANGA -->
+            <div id="communitySub-manga" class="space-y-8">
+                <div class="bg-pink-50 p-6 rounded-3xl border border-pink-100 mb-6">
+                    <h3 class="font-extrabold text-pink-700 text-lg mb-2">Hoạt động tại Tháp Sáng Tạo: Create Your Manga</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">
+                        Khách tham gia sau khi thiết kế Manga & chụp photobooth tại <strong>Tháp Sáng Tạo</strong> sẽ quét QR để chia sẻ bài dự thi lên đây. Top 20 One-shot được yêu thích nhất sẽ được BTC in ấn, xuất bản thành cuốn truyện tổng hợp độc quyền: <strong>“Bí ẩn Tháp Sáng tạo: Chuyện chưa kể tại Lễ hội Hoa Anh Đào”</strong>. Hãy bình chọn cho manga bạn yêu thích!
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="mangaCandidatesList">
+                    <!-- 5 hồ sơ manga dự thi do Gemini tạo mẫu sẵn -->
+                </div>
+            </div>
+
+            <!-- SUB-TAB 2: COSPLAY -->
+            <div id="communitySub-cosplay" class="space-y-8 hidden">
+                <div class="bg-pink-50 p-6 rounded-3xl border border-pink-100 mb-6">
+                    <h3 class="font-extrabold text-pink-700 text-lg mb-2">Cuộc Thi Cosplay "Nhật Bản Tương Lai"</h3>
+                    <p class="text-xs text-gray-600 leading-relaxed">
+                        Nơi giao lưu của các Coser hàng đầu Việt Nam. Bình chọn ngay cho gương mặt hóa trang xuất sắc, ấn tượng nhất để giành ngôi vị Quán quân tại sảnh sảnh Phạm Văn Đồng! (Lưu ý: Mỗi tài khoản chỉ được bình chọn một lần).
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="cosplayCandidatesList">
+                    <!-- 5 hồ sơ Cosplay dự thi kèm ảnh do Gemini tạo mẫu sẵn -->
+                </div>
+            </div>
+
+            <!-- Chat cộng đồng giả lập & Tin tức báo chí -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-12 border-t border-pink-200 pt-12">
+                <!-- Chat cộng đồng -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-pink-100 shadow-md">
+                    <h4 class="font-bold text-gray-800 text-base mb-4 flex items-center gap-1.5">
+                        <i data-lucide="message-square" class="w-5 h-5 text-pink-600"></i> Phòng Chat Cộng Đồng Lễ Hội (Thời gian thực)
+                    </h4>
+                    <div id="communityChatMessages" class="h-64 border border-pink-100 rounded-xl p-3 overflow-y-auto space-y-3 bg-pink-50/20 text-xs mb-4">
+                        <!-- Tin nhắn giả lập tự động đổ -->
+                    </div>
+                    <form id="communityChatForm" onsubmit="sendCommunityChatMessage(event)" class="flex gap-2">
+                        <input type="text" id="chatMsgInput" required class="flex-1 px-4 py-2 border border-pink-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-400 text-xs" placeholder="Gửi tin nhắn của bạn vào phòng chat...">
+                        <button type="submit" class="bg-pink-600 hover:bg-pink-700 text-white font-bold px-4 rounded-xl text-xs">
+                            Gửi
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Báo chí review -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-pink-100 shadow-md">
+                    <h4 class="font-bold text-gray-800 text-base mb-4 flex items-center gap-1.5">
+                        <i data-lucide="newspaper" class="w-5 h-5 text-pink-600"></i> Báo Chí Nói Về Lễ Hội
+                    </h4>
+                    <div class="space-y-4 text-xs">
+                        <div class="p-3 bg-pink-50/50 rounded-xl border border-pink-100">
+                            <span class="font-bold text-pink-700 block mb-1">Người Lao Động</span>
+                            <a href="https://nld.com.vn/le-hoi-hoa-anh-dao-gigamall-2026-lap-ky-luc-hon-2-trieu-luot-khach-tham-quan-196260510211939799.htm" target="_blank" class="hover:underline font-semibold text-gray-700">Lễ hội hoa anh đào Gigamall 2026 lập kỷ lục đón lượng lớn khách tham quan tại sảnh Phạm Văn Đồng...</a>
+                        </div>
+                        <div class="p-3 bg-pink-50/50 rounded-xl border border-pink-100">
+                            <span class="font-bold text-pink-700 block mb-1">VietNamNet</span>
+                            <a href="https://nld.com.vn/le-hoi-hoa-anh-dao-gigamall-2026-lap-ky-luc-hon-2-trieu-luot-khach-tham-quan-196260510211939799.htm" target="_blank" class="hover:underline font-semibold text-gray-700">Trải nghiệm nét văn hóa truyền thống Nhật Bản, thưởng thức Matcha cao cấp độc đáo ngay sảnh chính...</a>
+                        </div>
+                        <div class="p-3 bg-pink-50/50 rounded-xl border border-pink-100">
+                            <span class="font-bold text-pink-700 block mb-1">Duyên Dáng Việt Nam</span>
+                            <a href="https://duyendangvietnam.net.vn/check-in-le-hoi-hoa-anh-dao-tai-gigamall-cham-nhat-ban-giua-long-sai-gon/" target="_blank" class="hover:underline font-semibold text-gray-700">Check-in Lễ hội Hoa Anh Đào tại Gigamall: Chạm Nhật Bản huyền bí thơ mộng giữa lòng Sài Gòn...</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 9: CULTURE ARTICLES (BÀI VIẾT VĂN HÓA) ================= -->
+        <div id="page-culture" class="app-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-pink-700" data-i18n="culture_title">GÓC VĂN HÓA SAKURA</h2>
+                    <p class="text-sm text-gray-500 mt-1">Khám phá ẩm thực, trang phục, lịch sử và các truyền thuyết bí ẩn về Nhật Bản</p>
+                </div>
+                <button onclick="navigateTo('article-create')" class="px-5 py-2.5 bg-pink-600 hover:bg-pink-700 text-white font-extrabold rounded-xl shadow transition-all flex items-center gap-1.5 text-sm">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i> Đăng bài viết của bạn
+                </button>
+            </div>
+
+            <!-- Bộ lọc chủ đề -->
+            <div class="flex flex-wrap gap-2 mb-8" id="cultureFilters">
+                <button onclick="filterArticles('all')" class="px-4 py-1.5 rounded-full text-xs font-bold bg-pink-600 text-white">Tất cả</button>
+                <button onclick="filterArticles('Ẩm thực')" class="px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-pink-200 text-gray-600 hover:bg-pink-50">Ẩm thực</button>
+                <button onclick="filterArticles('Trang phục')" class="px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-pink-200 text-gray-600 hover:bg-pink-50">Trang phục</button>
+                <button onclick="filterArticles('Lễ hội')" class="px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-pink-200 text-gray-600 hover:bg-pink-50">Lễ hội</button>
+                <button onclick="filterArticles('Lịch sử')" class="px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-pink-200 text-gray-600 hover:bg-pink-50">Lịch sử</button>
+                <button onclick="filterArticles('Truyền thuyết')" class="px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-pink-200 text-gray-600 hover:bg-pink-50">Truyền thuyết</button>
+            </div>
+
+            <!-- Danh sách bài viết -->
+            <div id="articlesList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Đổ dữ liệu qua JS -->
+            </div>
+        </div>
+
+        <!-- ================= PAGE 10: ARTICLE DETAIL (CHI TIẾT BÀI VIẾT VĂN HÓA) ================= -->
+        <div id="page-article-detail" class="app-page max-w-4xl mx-auto px-4 py-12">
+            <button onclick="navigateTo('culture')" class="mb-6 flex items-center gap-2 text-pink-600 font-bold hover:underline">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Quay lại mục Văn hóa
+            </button>
+            <article id="articleDetailContent" class="glass-card rounded-3xl p-6 sm:p-10 border border-pink-200">
+                <!-- Sẽ render động qua JS -->
+            </article>
+        </div>
+
+        <!-- ================= PAGE 11: ARTICLE CREATE (FORM ĐĂNG BÀI VIẾT) ================= -->
+        <div id="page-article-create" class="app-page max-w-2xl mx-auto px-4 py-12">
+            <button onclick="navigateTo('culture')" class="mb-6 flex items-center gap-2 text-pink-600 font-bold hover:underline">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Quay lại mục Văn hóa
+            </button>
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-pink-200">
+                <h3 class="text-xl sm:text-2xl font-extrabold text-pink-700 mb-6 text-center">ĐĂNG BÀI VIẾT CỦA BẠN</h3>
+                
+                <form id="createArticleForm" onsubmit="handleCreateArticle(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs sm:text-sm font-bold text-gray-700 mb-1">Tiêu đề bài viết *</label>
+                        <input type="text" id="artTitle" required class="w-full px-4 py-2 border border-pink-200 rounded-xl focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm" placeholder="Nhập tiêu đề độc đáo...">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-gray-700 mb-1">Chủ đề *</label>
+                            <select id="artCategory" class="w-full px-4 py-2 border border-pink-200 rounded-xl focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm bg-white">
+                                <option value="Ẩm thực">Ẩm thực</option>
+                                <option value="Trang phục">Trang phục</option>
+                                <option value="Lễ hội">Lễ hội</option>
+                                <option value="Lịch sử">Lịch sử</option>
+                                <option value="Truyền thuyết">Truyền thuyết</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-gray-700 mb-1">Tác giả *</label>
+                            <input type="text" id="artAuthor" required class="w-full px-4 py-2 border border-pink-200 rounded-xl focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm" placeholder="Biệt danh hoặc Họ tên">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs sm:text-sm font-bold text-gray-700 mb-1">Tóm tắt ngắn gọn *</label>
+                        <input type="text" id="artSummary" required class="w-full px-4 py-2 border border-pink-200 rounded-xl focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm" placeholder="Mô tả sơ qua về bài viết...">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs sm:text-sm font-bold text-gray-700 mb-1">Nội dung bài viết *</label>
+                        <textarea id="artContent" required rows="6" class="w-full px-4 py-2 border border-pink-200 rounded-xl focus:ring-2 focus:ring-pink-400 focus:outline-none text-sm" placeholder="Nhập toàn bộ nội dung câu chuyện văn hóa của bạn..."></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs sm:text-sm font-bold text-gray-700 mb-1">Tải ảnh minh họa lên (Tùy chọn)</label>
+                        <input type="file" id="artImage" accept="image/*" class="w-full text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-pink-100 file:text-pink-700 hover:file:bg-pink-200">
+                    </div>
+
+                    <button type="submit" class="w-full py-3 bg-pink-600 hover:bg-pink-700 text-white font-extrabold rounded-xl transition-all shadow">
+                        Xuất Bản Bài Viết
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 12: HISTORY LOGS (LỊCH SỬ THAM GIA) ================= -->
+        <div id="page-history" class="app-page max-w-5xl mx-auto px-4 py-8">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-pink-200">
+                <div class="flex flex-col sm:flex-row items-center justify-between border-b border-pink-100 pb-4 mb-6">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-pink-700 flex items-center gap-1.5">
+                            <i data-lucide="history" class="w-6 h-6"></i> LỊCH SỬ HOẠT ĐỘNG CỦA BẠN
+                        </h2>
+                        <p class="text-xs text-gray-500 mt-1">Thống kê toàn bộ lịch sử tham gia các sự kiện của tài khoản tại Gigamall</p>
+                    </div>
+                    <!-- Bộ lọc hoạt động -->
+                    <select id="historyFilter" onchange="filterHistoryLogs(this.value)" class="mt-4 sm:mt-0 px-3 py-1.5 border border-pink-200 rounded-xl text-xs bg-white focus:outline-none">
+                        <option value="all">Tất cả hoạt động</option>
+                        <option value="registration">Đăng ký sự kiện</option>
+                        <option value="check-in">Check-in gian hàng</option>
+                        <option value="photo-upload">Upload ảnh</option>
+                        <option value="vote">Bình chọn</option>
+                        <option value="design-yukata">Thiết kế Yukata</option>
+                        <option value="haunted">Nhà Ma</option>
+                    </select>
+                </div>
+
+                <div class="space-y-4" id="historyLogsContainer">
+                    <!-- Sẽ render động qua JS -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER CRM & LIÊN HỆ -->
+    <footer class="bg-zinc-950 text-gray-400 pt-12 pb-6 border-t border-rose-950/20 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 mb-8 text-xs sm:text-sm">
+            <div class="md:col-span-6 space-y-4">
+                <div class="flex items-center gap-2">
+                    <span class="text-3xl">🌸</span>
+                    <div>
+                        <h4 class="text-white font-extrabold text-base tracking-wider leading-none">TRUNG TÂM THƯƠNG MẠI GIGAMALL</h4>
+                        <p class="text-[9px] text-pink-600 font-extrabold uppercase mt-1">MỖI TRẢI NGHIỆM MỖI NIỀM VUI</p>
+                    </div>
+                </div>
+                <p class="text-zinc-500 leading-relaxed">
+                    Nơi diễn ra các hoạt động văn hóa, nghệ thuật, triển lãm và giao thoa công nghệ đỉnh cao. Sẵn sàng mang đến cho bạn trải nghiệm tuyệt vời nhất.
+                </p>
+                <div class="space-y-1.5 text-zinc-400">
+                    <p class="flex items-center gap-2">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-pink-600"></i>
+                        <span>240-242 Phạm Văn Đồng, P. Hiệp Bình Chánh, Tp. Thủ Đức, Tp. Hồ Chí Minh</span>
+                    </p>
+                    <p class="flex items-center gap-2">
+                        <i data-lucide="phone" class="w-4 h-4 text-pink-600"></i>
+                        <span>(028) 7100 3839 | 7109 3839</span>
+                    </p>
+                    <p class="flex items-center gap-2">
+                        <i data-lucide="mail" class="w-4 h-4 text-pink-600"></i>
+                        <span>dvkh@gigamall.com.vn</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Thời gian hoạt động -->
+            <div class="md:col-span-3 space-y-3">
+                <h4 class="text-white font-extrabold text-sm uppercase tracking-wider">Thời gian hoạt động</h4>
+                <div class="space-y-1 text-zinc-500">
+                    <p class="font-bold text-zinc-400">Thứ Hai - Thứ Sáu</p>
+                    <p>9:30 - 22:00</p>
+                    <p class="font-bold text-zinc-400 mt-2">Thứ Bảy & Chủ Nhật</p>
+                    <p>9:00 - 22:00</p>
+                </div>
+            </div>
+
+            <!-- Kênh thông tin mạng xã hội -->
+            <div class="md:col-span-3 space-y-3">
+                <h4 class="text-white font-extrabold text-sm uppercase tracking-wider">Theo dõi chúng tôi</h4>
+                <div class="flex flex-wrap gap-3">
+                    <a href="https://www.facebook.com/gigamallvietnam/?locale=vi_VN" target="_blank" class="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800 hover:border-pink-600 flex items-center justify-center hover:text-pink-500 transition-all">
+                        <i data-lucide="facebook" class="w-4 h-4"></i>
+                    </a>
+                    <a href="https://www.instagram.com/gigamall_vietnam/" target="_blank" class="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800 hover:border-pink-600 flex items-center justify-center hover:text-pink-500 transition-all">
+                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@GigamallVietnam" target="_blank" class="w-8 h-8 rounded-full bg-zinc-900 border border-zinc-800 hover:border-pink-600 flex items-center justify-center hover:text-pink-500 transition-all">
+                        <i data-lucide="youtube" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-zinc-900 pt-6 text-center text-zinc-600 text-[10px] sm:text-xs">
+            <p>© 2026 TTTM GIGAMALL. Bảo lưu mọi quyền.</p>
+        </div>
+    </footer>
+
+    <!-- CHATBOX AI NỔI Ở GÓC MÀN HÌNH -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <!-- Khung chatbox AI -->
+        <div id="aiChatboxWindow" class="hidden w-80 sm:w-96 bg-white border border-pink-200 rounded-3xl shadow-2xl flex-col overflow-hidden animate-fade-in mb-3">
+            <!-- Header chatbox -->
+            <div class="bg-pink-600 text-white p-4 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🌸</span>
+                    <div>
+                        <h4 class="font-extrabold text-sm leading-none">Sakura AI Assistant</h4>
+                        <span class="text-[9px] text-pink-200 flex items-center gap-1 mt-0.5">
+                            <span class="w-1.5 h-1.5 bg-green-400 rounded-full animate-ping"></span> Hoạt động 24/7
+                        </span>
+                    </div>
+                </div>
+                <button onclick="toggleAiChatbox(false)" class="p-1 hover:bg-white/10 rounded-full transition-colors text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Messages area -->
+            <div id="aiChatboxMessages" class="h-64 sm:h-80 overflow-y-auto p-4 space-y-3 bg-pink-50/15 text-xs sm:text-sm">
+                <div class="flex items-start gap-2.5">
+                    <span class="text-xl">🌸</span>
+                    <div class="bg-pink-100/80 text-pink-900 p-3 rounded-2xl rounded-tl-none max-w-[80%] leading-relaxed">
+                        Konnichiwa! Tôi là Đại sứ AI hỗ trợ thông tin Lễ hội Hoa Anh Đào Gigamall 2026. Bạn có câu hỏi nào về các hoạt động, thiết kế Yukata, hay cách may đo trang phục không?
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input area -->
+            <form id="aiChatboxForm" onsubmit="sendAiChatboxMessage(event)" class="border-t border-pink-100 p-3 flex gap-2 bg-white">
+                <input type="text" id="aiChatboxInput" required class="flex-1 px-4 py-2 border border-pink-200 rounded-2xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-pink-400" placeholder="Hỏi về may Yukata, giá vé nhà ma, check-in...">
+                <button type="submit" class="bg-pink-600 hover:bg-pink-700 text-white p-2.5 rounded-2xl transition-colors flex items-center justify-center">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Nút bấm nổi bật của Chatbox -->
+        <button onclick="toggleAiChatbox()" class="bg-pink-600 hover:bg-pink-700 text-white p-4 rounded-full shadow-2xl transition-transform hover:scale-105 active:scale-95 flex items-center gap-2">
+            <i data-lucide="message-circle" class="w-6 h-6"></i>
+            <span class="hidden sm:inline font-bold text-xs tracking-wider uppercase">Hỏi AI Đại Sứ</span>
+        </button>
+    </div>
+
+    <!-- ================= DATABASE MOCK & CLIENT LOGIC ================= -->
+    <script>
+        // --- 1. MOCK DATABASE (Khởi tạo Database In-Memory & Đồng bộ LocalStorage giả lập SQLite) ---
+        const MOCK_DB = {
+            activities: [
+                // Đợt 1
+                { id: 1, phase: 1, title: "Lễ Khai Mạc & Quà tặng 1.000 phần miễn phí", fee: 0, time: "19G ngày 21/03/2026", desc: "Check-in sớm lúc 19G sảnh Phạm Văn Đồng để nhận các món quà Nhật Bản lưu niệm tinh xảo độc quyền của ban tổ chức.", banner: "https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?q=80&w=1000", isFee: false },
+                { id: 2, phase: 1, title: "Liveshow Cosplay Runway Catwalk", fee: 0, time: "20G ngày 21/03/2026", desc: "Đồng diễn sàn diễn thời trang ấn tượng từ các cosplayer dự thi xuất sắc nhất cả nước.", banner: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1000", isFee: false },
+                { id: 3, phase: 1, title: "Múa Yosakoi & Trống Taiko Truyền Thống", fee: 0, time: "Nhiều khung giờ (22/03 - 29/03)", desc: "Nhịp trống Taiko oai hùng kết hợp cùng những điệu múa Yosakoi rộn rã đầy sức sống lễ hội.", banner: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?q=80&w=1000", isFee: false },
+                { id: 4, phase: 1, title: "Workshop Digital Art Vẽ Nhân Vật Anime", fee: 120000, time: "Hằng ngày lúc 15:00", desc: "Học vẽ nhân vật Anime bản quyền bằng bảng vẽ điện tử thông minh với hướng dẫn viên chuyên nghiệp.", banner: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=1000", isFee: true },
+                
+                // Đợt 2
+                { id: 5, phase: 2, title: "Workshop Pha Trà Matcha Thượng Hạng", fee: 90000, time: "Khung giờ 10:00 & 16:00 hằng ngày", desc: "Khám phá quy trình nghiền bột và học cách tạo bọt trà đúng chuẩn Trà Đạo cổ truyền Nhật Bản.", banner: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=1000", isFee: true },
+                { id: 6, phase: 2, title: "Tạo Hình Đất Sét Đồ Ăn Nhật Wagashi", fee: 50000, time: "14G ngày 05/04/2026", desc: "Trải nghiệm tự tay nặn mô hình bánh Wagashi xinh đẹp, rực rỡ mang về làm kỷ niệm.", banner: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=1000", isFee: true },
+                
+                // Đợt 3
+                { id: 7, phase: 3, title: "Cuộc Thi Toán Thông Minh Finger Math", fee: 0, time: "09G ngày 18/04/2026", desc: "Sân chơi trí tuệ học thuật Nhật Bản hấp dẫn cho trẻ em từ 4-12 tuổi.", banner: "https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1000", isFee: false },
+                
+                // Đợt 4
+                { id: 8, phase: 4, title: "Robot AI Múa Nhật Bản & Chăm sóc da Hi-tech", fee: 0, time: "Hằng ngày (28/04 - 03/05)", desc: "Trình diễn vũ điệu Nhật Bản duyên dáng phối hợp nhịp nhàng cùng Robot trí tuệ nhân tạo.", banner: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=1000", isFee: false },
+            ],
+            booths: [
+                { id: 1, name: "Khu check-in Cổng Trời Torii", location_label: "Lối vào chính sảnh Phạm Văn Đồng", mission: "Chụp ảnh check-in cùng biểu tượng cổng Torii hoa anh đào", reward: "Quà sticker hoa anh đào dễ thương", checked: false },
+                { id: 2, name: "Gian hàng Trải nghiệm Finger Math", location_label: "Gian hàng số 2 bên phải", mission: "Hoàn thành 3 câu đố toán thông minh nhanh nhất", reward: "Móc khóa gỗ Nhật Bản", checked: false },
+                { id: 3, name: "Quầy ẩm thực Takoyaki & Sushi", location_label: "Dãy ẩm thực truyền thống", mission: "Nếm thử và đoán đúng tên 2 nguyên liệu trong Takoyaki", reward: "Voucher giảm 10% tại TTTM", checked: false },
+                { id: 4, name: "Quầy quà lưu niệm Mystical Store", location_label: "Gần tháp trung tâm", mission: "Chụp ảnh một món đồ thủ công tinh xảo", reward: "Bùa may mắn Omamori", checked: false },
+                { id: 5, name: "Quầy quần áo & Yukata may sẵn", location_label: "Cạnh quầy thuê đồ", mission: "Ướm thử một bộ đồ truyền thống", reward: "Trâm cài tóc hoa đào", checked: false },
+                { id: 6, name: "Tháp Sáng Tạo Manga/Photobooth", location_label: "Trung tâm sảnh lễ hội", mission: "Tự tay sáng tạo khung truyện Anime của riêng bạn", reward: "Ảnh in Manga Kraft dập ghim gáy sách", checked: false },
+                { id: 7, name: "Workshop Trà Đạo Matcha", location_label: "Gian trà đạo Nhật Bản", mission: "Tự tay pha tách trà matcha sủi bọt mịn đẹp", reward: "Bánh ngọt mochi hạt dẻ", checked: false },
+                { id: 8, name: "Khu vực Nặn đất sét món ăn Nhật", location_label: "Góc trải nghiệm thủ công", mission: "Tạo hình đất sét bánh mochi dâu tây thành công", reward: "Hộp trưng bày mô hình mini", checked: false },
+                { id: 9, name: "Quầy trò chơi dân gian Nhật Bản", location_label: "Khu trò chơi gia đình", mission: "Câu được 2 chú cá giấy bằng vợt giấy truyền thống", reward: "Bộ tò he cá Koi may mắn", checked: false },
+                { id: 10, name: "Khu Kiosk AI ghép đồ Yukata", location_label: "Bên trái lối vào chính sảnh", mission: "Tải ảnh quét ngũ quan chân dung qua Kiosk AI", reward: "Mã giảm giá thuê đồ 10.000đ", checked: false }
+            ],
+            reviews: [
+                { id: 1, rating: 5, content: "Không gian sảnh Phạm Văn Đồng trang trí rực rỡ quá trời luôn! Hai hàng cây hoa đào rực rỡ như đang du lịch Tokyo thật sự vậy.", ward: "Phường Hiệp Bình Chánh", age: 24, gender: "Nữ" },
+                { id: 2, rating: 5, content: "Cậu bé nhà mình rất mê workshop nặn đất sét và giải Finger Math. Một trải nghiệm văn hóa vô cùng bổ ích cuối tuần cho gia đình.", ward: "Phường Linh Đông", age: 35, gender: "Nam" },
+                { id: 3, rating: 4, content: "Nhà ma Huyết Anh Đào siêu rùng rợn nha mng, cốt truyện Chiyo đau buồn mà diễn viên dọa chất lượng lắm, hồi hộp kịch tính kinh khủng.", ward: "Phường Thảo Điền", age: 19, gender: "Nữ" },
+                { id: 4, rating: 5, content: "Manga photobooth in bìa cứng kraft chất lừ luôn. Ghép khung Doraemon cưng xỉu.", ward: "Phường 15, Quận Bình Thạnh", age: 21, gender: "Nam" },
+                { id: 5, rating: 5, content: "Quét mặt thử Kiosk AI ra bộ đồ màu tím mận cực hợp luôn. Thuê 50k dạo dạo chụp được bộ ảnh để đời.", ward: "Phường 2, Quận Phú Nhuận", age: 26, gender: "Nữ" }
+            ],
+            mangaCandidates: [
+                { id: 1, type: "manga", name: "Chuyện Chưa Kể Tại Tháp Sáng Tạo", description: "Bản vẽ khung truyện Conan phá án bí ẩn hoa anh đào nở muộn tại Gigamall.", votes: 45, image: "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=300" },
+                { id: 2, type: "manga", name: "Doraemon & Bảo bối cánh hoa anh đào bay", description: "Nobita dùng cánh cửa thần kỳ đến sảnh Phạm Văn Đồng ăn Takoyaki.", votes: 32, image: "https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=300" },
+                { id: 3, type: "manga", name: "Trộm Hoa Anh Đào Của Shin-chan", description: "Cậu bé bút chì tinh nghịch và phi vụ đột nhập vườn anh đào Gigamall.", votes: 61, image: "https://images.unsplash.com/photo-1541963463532-d68292c34b19?q=80&w=300" },
+                { id: 4, type: "manga", name: "Cardcaptor Sakura: Thẻ Bài Huyết Hoa", description: "Hành trình phong ấn thẻ bài kì lạ xuất hiện tại mê cung nhà ma huyền bí.", votes: 19, image: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?q=80&w=300" },
+                { id: 5, type: "manga", name: "Naruto: Đại Chiến Ninja Tại Sảnh Phạm Văn Đồng", description: "Sự kết hợp bùng nổ giữa nhịp điệu Taiko truyền thống và nhẫn thuật anh đào.", votes: 55, image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=300" }
+            ],
+            cosplayCandidates: [
+                { id: 6, type: "cosplay", name: "Coser Minh Thư - Vai Chiyo oán linh", description: "Đồng phục Kimono rách, hóa trang vết sẹo treo cổ ma mị đầy chân thực.", votes: 112, image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=300" },
+                { id: 7, type: "cosplay", name: "Coser Hoàng Nam - Vai Kazuo binh sĩ", description: "Bộ quân phục cổ điển thế chiến 2 nghiêm trang, thần thái cô độc phong trần.", votes: 89, image: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?q=80&w=300" },
+                { id: 8, type: "cosplay", name: "Coser Trúc Vy - Vai Tiên nữ Sakura", description: "Váy hồng lấp lánh phối cánh hoa digital ấn tượng thu hút mọi ánh nhìn sảnh chính.", votes: 154, image: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=300" },
+                { id: 9, type: "cosplay", name: "Coser Quốc Trung - Vai Ninja Naruto", description: "Trang phục cam đặc trưng, biểu diễn nhào lộn múa kiếm cực kỳ hoành tráng.", votes: 76, image: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=300" },
+                { id: 10, type: "cosplay", name: "Coser Bảo Ngọc - Vai Thủ lĩnh thẻ bài Sakura", description: "Đầm xòe lộng lẫy cùng trượng sao phát sáng tuyệt đẹp, nhận mưa lượt bình chọn.", votes: 201, image: "https://images.unsplash.com/photo-1560942485-b2a11cc13456?q=80&w=300" }
+            ],
+            articles: [
+                { id: 1, title: "Nét Đẹp Trà Đạo Nhật Bản: Matcha Sủi Bọt Tinh Hoa", category: "Ẩm thực", author: "SakuraSensei", summary: "Tìm hiểu vì sao người Nhật coi pha trà là một nghệ thuật tu tâm dưỡng tính đầy kiên nhẫn.", content: "Trà đạo (Chado) không đơn thuần chỉ là việc uống trà ngon. Đó là sự hòa quyện tuyệt vời giữa bốn nguyên tắc tối cao: Hòa (Harmoni), Kính (Respect), Thanh (Purity), Tịch (Tranquility). Tại lễ hội hoa anh đào Gigamall, bạn sẽ được tự tay thực hành quy trình đánh bọt Matcha mịn bằng chổi tre Chasen để thấu cảm sâu sắc hơn triết lý độc đáo này.", image: "https://images.unsplash.com/photo-1536256263959-770b48d82b0a?q=80&w=600" },
+                { id: 2, title: "Yukata vs Kimono: Điểm Khác Biệt Cơ Bản Là Gì?", category: "Trang phục", author: "Cultura_Tokyo", summary: "Phân biệt hai loại trang phục truyền thống phổ biến nhất xứ sở hoa anh đào.", content: "Kimono là trang phục trang trọng, có cấu trúc nhiều lớp phức tạp từ vải lụa thêu cao cấp. Ngược lại, Yukata là phiên bản mỏng nhẹ hơn, làm bằng vải cotton hoặc linen dễ thấm hút, chỉ dùng cho mùa hè nóng ẩm hoặc các dịp đi dạo lễ hội, ngắm pháo hoa. Tại sảnh chính, bạn hoàn toàn có thể thuê Yukata để có những tấm ảnh kỷ niệm xinh đẹp nhất.", image: "https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?q=80&w=600" },
+                { id: 3, title: "Lễ hội ngắm hoa Hanami: Nguồn Gốc Từ Đâu?", category: "Lễ hội", author: "LichSuNhatBan", summary: "Từ nghi thức thưởng trà quý tộc đến phong tục tụ họp đại chúng dưới gốc đào rơi.", content: "Nghi lễ Hanami bắt đầu từ thời Nara (năm 710-794), ban đầu là ngắm hoa mai, sau chuyển sang hoa đào thời Heian. Đây là khoảnh khắc con người ngồi lại cùng gia đình ăn cơm bento dưới tán cây đào bay lả tả để ngẫm về sự ngắn ngủi và thanh tao của cuộc đời.", image: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?q=80&w=600" }
+            ]
+        };
+
+        // Khởi tạo DB vào localStorage nếu chưa có
+        if (!localStorage.getItem('sakura_db')) {
+            localStorage.setItem('sakura_db', JSON.stringify(MOCK_DB));
+        }
+
+        // Helper lấy DB
+        function getDb() {
+            return JSON.parse(localStorage.getItem('sakura_db'));
+        }
+
+        // Helper lưu DB
+        function saveDb(db) {
+            localStorage.setItem('sakura_db', JSON.stringify(db));
+        }
+
+        // Lấy User hiện tại
+        function getLoggedUser() {
+            return JSON.parse(localStorage.getItem('sakura_logged_user')) || null;
+        }
+
+        // --- 2. MULTI-LANGUAGE SYSTEM (Hệ thống đa ngôn ngữ) ---
+        let currentLang = 'vi';
+        const TRANSLATIONS = {
+            vi: {
+                auth_title: "ĐĂNG KÝ THAM GIA LỄ HỘI",
+                auth_subtitle: "Vui lòng đăng ký để được cấp mã định danh cá nhân độc quyền, phục vụ check-in, chụp ảnh AI, lưu tiến trình nhận quà tại Gigamall.",
+                lbl_fullname: "Họ và tên *",
+                lbl_gender: "Giới tính *",
+                lbl_birthyear: "Năm sinh *",
+                lbl_phone: "Số điện thoại *",
+                lbl_email: "Email nhận vé điện tử *",
+                lbl_username: "Tên đăng nhập *",
+                lbl_password: "Mật khẩu *",
+                lbl_assigned_id: "MÃ ĐỊNH DANH ĐƯỢC CẤP TỰ ĐỘNG",
+                btn_register_submit: "Đăng Ký & Nhận Vé Ngay",
+                auth_has_account: "Đã có tài khoản?",
+                btn_goto_login: "Đăng nhập",
+                auth_no_account: "Chưa có tài khoản?",
+                btn_goto_register: "Đăng ký mới",
+                btn_login_submit: "Đăng Nhập",
+                hero_badge: "VÀO CỬA MIỄN PHÍ",
+                hero_title: "LỄ HỘI HOA ANH ĐÀO GIGAMALL 2026",
+                hero_desc: "Sự kiện văn hóa Nhật Bản được mong chờ nhất năm tại TTTM Gigamall. Hứa hẹn mang đến một không gian rực rỡ, kết hợp giữa truyền thống huyền ảo và công nghệ tương lai đỉnh cao!",
+                hero_time: "Thời gian: 21/03 – 03/05/2026",
+                hero_location: "Địa điểm: Sảnh Phạm Văn Đồng – TTTM Gigamall",
+                timeline_title: "Lịch trình Lễ Hội & Workshop",
+                timeline_subtitle: "Vui lòng nhấp vào từng mốc thời gian để khám phá các hoạt động đặc sắc",
+                recom_title: "AI Đề Xuất Hoạt Động Cho Bạn",
+                recom_subtitle: "Dự đoán sở thích dựa vào độ tuổi, giới tính và thời gian tham gia",
+                reviews_title: "Cảm Nghĩ Của Khách Tham Quan",
+                review_form_title: "Chia Sẻ Cảm Nghĩ Của Bạn",
+                lbl_rating: "Mức độ hài lòng *",
+                lbl_review_content: "Nội dung cảm nghĩ *",
+                lbl_ward: "Phường/Xã (ở TP.HCM)",
+                lbl_age_input: "Tuổi",
+                lbl_gender_input: "Giới tính",
+                btn_send_review: "Gửi Cảm Nghĩ",
+                map_title: "BẢN ĐỒ SỰ KIỆN TƯƠNG TÁC",
+                map_subtitle: "Bấm vào các khu vực trên bản đồ sảnh Phạm Văn Đồng để check-in và khám phá",
+                checkin_progress_title: "Tiến trình check-in & nhận quà",
+                yukata_title: "TRẢI NGHIỆM YUKATA TRUYỀN THUYẾT",
+                yukata_subtitle: "Chọn thiết kế may riêng trước sự kiện hoặc thuê thử tại Kiosk AI của lễ hội",
+                culture_title: "GÓC VĂN HÓA SAKURA"
+            },
+            en: {
+                auth_title: "REGISTER TO ATTEND",
+                auth_subtitle: "Please register to receive your unique digital code, used for booth check-in, AI features, and progression rewards.",
+                lbl_fullname: "Full Name *",
+                lbl_gender: "Gender *",
+                lbl_birthyear: "Birth Year *",
+                lbl_phone: "Phone Number *",
+                lbl_email: "Email for E-ticket *",
+                lbl_username: "Username *",
+                lbl_password: "Password *",
+                lbl_assigned_id: "AUTOMATIC ASSIGNED ID CODE",
+                btn_register_submit: "Register & Get E-Ticket",
+                auth_has_account: "Already have an account?",
+                btn_goto_login: "Login here",
+                auth_no_account: "Don't have an account?",
+                btn_goto_register: "Register here",
+                btn_login_submit: "Login",
+                hero_badge: "FREE ENTRY",
+                hero_title: "GIGAMALL CHERRY BLOSSOM FESTIVAL 2026",
+                hero_desc: "The most anticipated Japanese cultural event of the year at Gigamall Shopping Center. A dazzling space blending misty tradition with high-tech futures!",
+                hero_time: "Time: Mar 21 – May 03, 2026",
+                hero_location: "Venue: Pham Van Dong Lobby – Gigamall Center",
+                timeline_title: "Festival Schedule & Workshops",
+                timeline_subtitle: "Click each timeline phase to unfold special events & registration",
+                recom_title: "AI Recommended For You",
+                recom_subtitle: "Personalized suggestions based on your profile",
+                reviews_title: "Visitor Testimonials",
+                review_form_title: "Share Your Feedback",
+                lbl_rating: "Your rating *",
+                lbl_review_content: "Review content *",
+                lbl_ward: "Ward/District (HCMC)",
+                lbl_age_input: "Age",
+                lbl_gender_input: "Gender",
+                btn_send_review: "Submit Review",
+                map_title: "INTERACTIVE FESTIVAL MAP",
+                map_subtitle: "Click interactive blocks on the layout map to check-in and explore details",
+                checkin_progress_title: "Check-In Progress & Rewards",
+                yukata_title: "LEGENDARY YUKATA EXPERIENCE",
+                yukata_subtitle: "Customize customized garment before event or rent via our Kiosk AI at lobby",
+                culture_title: "SAKURA CULTURAL CORNER"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'vi' ? 'en' : 'vi';
+            document.getElementById('langFlag').innerText = currentLang === 'vi' ? '🇻🇳' : '🇺🇸';
+            document.getElementById('langLabel').innerText = currentLang === 'vi' ? 'Tiếng Việt' : 'English';
+            applyTranslations();
+        }
+
+        function applyTranslations() {
+            const data = TRANSLATIONS[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (data[key]) {
+                    el.innerText = data[key];
+                }
+            });
+        }
+
+        // --- 3. GLOBAL ROUTER (Chuyển trang SPA độc lập không load lại trang) ---
+        let currentActivePage = 'home';
+        function navigateTo(pageId, param = null) {
+            // Kiểm tra trạng thái đăng ký bắt buộc
+            const user = getLoggedUser();
+            if (!user && pageId !== 'login') {
+                showToast("Bạn bắt buộc phải đăng ký để nhận mã định danh cá nhân tham gia các hoạt động!", "warning");
+                navigateTo('login');
+                return;
+            }
+
+            // Ẩn tất cả các trang
+            document.querySelectorAll('.app-page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Hiện trang được chọn
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                currentActivePage = pageId;
+            }
+
+            // Active menu link tương ứng
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active-menu-item');
+                } else {
+                    link.classList.remove('active-menu-item');
+                }
+            });
+
+            // Gọi các hàm tải dữ liệu tương ứng cho từng trang
+            if (pageId === 'home') {
+                renderTimeline();
+                renderReviews();
+                renderAiRecommendations();
+            } else if (pageId === 'game') {
+                renderBooths();
+                updateCheckinProgress();
+            } else if (pageId === 'community') {
+                renderCommunityCandidates();
+                renderCommunityChat();
+            } else if (pageId === 'culture') {
+                renderArticles();
+            } else if (pageId === 'history') {
+                renderHistoryLogs();
+            } else if (pageId === 'activity-detail' && param) {
+                renderActivityDetail(param);
+            } else if (pageId === 'booth-detail' && param) {
+                renderBoothDetail(param);
+            } else if (pageId === 'article-detail' && param) {
+                renderArticleDetail(param);
+            }
+
+            // Scroll lên đầu trang mượt mà
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- 4. AUTHENTICATION & UNIQUE CODE (Mã định danh tự động sinh) ---
+        function generateNewUniqueCode() {
+            const num = Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('assignedCodeDisplay').innerText = `SAKURA-${num}`;
+        }
+
+        function toggleAuthForm(isRegister) {
+            if (isRegister) {
+                document.getElementById('registerFormContainer').classList.remove('hidden');
+                document.getElementById('loginFormContainer').classList.add('hidden');
+            } else {
+                document.getElementById('registerFormContainer').classList.add('hidden');
+                document.getElementById('loginFormContainer').classList.remove('hidden');
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const userObj = {
+                name: document.getElementById('regName').value,
+                gender: document.getElementById('regGender').value,
+                birth: document.getElementById('regBirth').value,
+                phone: document.getElementById('regPhone').value,
+                email: document.getElementById('regEmail').value,
+                username: document.getElementById('regUser').value,
+                pass: document.getElementById('regPass').value,
+                code: document.getElementById('assignedCodeDisplay').innerText
+            };
+
+            // Lưu tài khoản vào localStorage làm session
+            localStorage.setItem('sakura_logged_user', JSON.stringify(userObj));
+            
+            // Log hành động đăng ký vào lịch sử
+            logHistory('registration', 'Đăng ký vé sự kiện', `Chào mừng ${userObj.name} gia nhập sảnh lễ hội hoa anh đào với mã số định danh ${userObj.code}. Vé điện tử đã gửi về email.`);
+            
+            // Giả lập gửi email về hòm thư
+            simulateEmailNotification(userObj.email, userObj.name, userObj.code);
+
+            showToast("Đăng ký thành công! Đã gửi mã vé QR tới email của bạn.", "success");
+            updateAuthStateHeader();
+            navigateTo('home');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('logUser').value;
+            const p = document.getElementById('logPass').value;
+
+            // Tìm thông tin đăng nhập mẫu
+            const user = getLoggedUser();
+            if (user && user.username === u && user.pass === p) {
+                localStorage.setItem('sakura_logged_user', JSON.stringify(user));
+                showToast(`Chào mừng trở lại, ${user.name}!`, "success");
+                updateAuthStateHeader();
+                navigateTo('home');
+            } else {
+                showToast("Tên đăng nhập hoặc mật khẩu demo không đúng! Hãy thử tạo một tài khoản mới.", "error");
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('sakura_logged_user');
+            updateAuthStateHeader();
+            showToast("Đã đăng xuất tài khoản demo.", "info");
+            navigateTo('login');
+        }
+
+        function updateAuthStateHeader() {
+            const user = getLoggedUser();
+            const container = document.getElementById('authStateContainer');
+            if (user) {
+                container.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <div class="text-right hidden sm:block">
+                            <p class="text-xs font-extrabold text-pink-600 leading-none">${user.name}</p>
+                            <p class="text-[9px] font-mono font-black text-pink-400 mt-0.5">${user.code}</p>
+                        </div>
+                        <button onclick="handleLogout()" class="p-2 hover:bg-rose-50 text-rose-500 rounded-full transition-all" title="Đăng xuất">
+                            <i data-lucide="log-out" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <button onclick="navigateTo('login')" class="px-4 py-2 bg-pink-600 hover:bg-pink-700 text-white font-bold text-xs rounded-full transition-all shadow">
+                        Đăng Ký Khách Tham Quan
+                    </button>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        // --- 5. TIMELINE & ACTIVITIES (Quản lý các sự kiện) ---
+        let selectedPhase = 1;
+        function showTimelinePhase(phaseNum) {
+            selectedPhase = phaseNum;
+            document.querySelectorAll('.phase-btn').forEach((btn, idx) => {
+                if (idx + 1 === phaseNum) {
+                    btn.classList.add('border-pink-400');
+                    btn.classList.remove('border-transparent');
+                } else {
+                    btn.classList.remove('border-pink-400');
+                    btn.classList.add('border-transparent');
+                }
+            });
+            renderTimeline();
+        }
+
+        function renderTimeline() {
+            const db = getDb();
+            const filtered = db.activities.filter(act => act.phase === selectedPhase);
+            const container = document.getElementById('timelineActivitiesContainer');
+            
+            container.innerHTML = filtered.map(act => `
+                <div class="glass-card rounded-2xl overflow-hidden border border-pink-100 flex flex-col justify-between transition-transform hover:scale-102">
+                    <div>
+                        <div class="h-40 bg-cover bg-center" style="background-image: url('${act.banner}')"></div>
+                        <div class="p-4 space-y-2">
+                            <span class="inline-block px-2.5 py-0.5 bg-pink-100 text-pink-700 text-[10px] font-bold rounded-full">
+                                ${act.isFee ? 'Có phí đóng góp' : 'Vào cửa tự do'}
+                            </span>
+                            <h4 class="font-extrabold text-gray-800 text-sm leading-tight">${act.title}</h4>
+                            <p class="text-xs text-gray-500 flex items-center gap-1">
+                                <i data-lucide="clock" class="w-3.5 h-3.5 text-pink-500"></i> ${act.time}
+                            </p>
+                            <p class="text-xs text-gray-600 line-clamp-3 leading-relaxed mt-2">${act.desc}</p>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-pink-50/50 border-t border-pink-100/50 flex gap-2">
+                        <button onclick="navigateTo('activity-detail', ${act.id})" class="flex-1 py-2 bg-white border border-pink-300 hover:bg-pink-50 text-pink-600 font-bold text-xs rounded-xl transition-all">
+                            Xem Chi Tiết
+                        </button>
+                        <button onclick="navigateTo('activity-detail', ${act.id})" class="flex-1 py-2 bg-pink-600 hover:bg-pink-700 text-white font-bold text-xs rounded-xl transition-all shadow">
+                            Tham Gia
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // --- 6. AI RECOMMENDATIONS (Đề xuất hoạt động) ---
+        function renderAiRecommendations() {
+            const user = getLoggedUser();
+            if (!user) return;
+            const db = getDb();
+            const container = document.getElementById('aiRecommendationsContainer');
+
+            // Thuật toán AI giả lập: Đọc tuổi, giới tính để đề cử 3 hoạt động hấp dẫn
+            let recommended = [];
+            if (parseInt(user.birth) > 2012) { // Trẻ em
+                recommended = db.activities.filter(a => a.id === 6 || a.id === 7 || a.id === 5);
+            } else if (user.gender === 'Nữ') { // Phái đẹp
+                recommended = db.activities.filter(a => a.id === 5 || a.id === 4 || a.id === 1);
+            } else { // Chung hoặc Nam
+                recommended = db.activities.filter(a => a.id === 2 || a.id === 3 || a.id === 8);
+            }
+
+            container.innerHTML = recommended.map(act => `
+                <div class="bg-white rounded-2xl p-4 border border-pink-100 shadow-sm flex gap-3 items-center">
+                    <div class="w-16 h-16 bg-cover bg-center rounded-xl flex-shrink-0" style="background-image: url('${act.banner}')"></div>
+                    <div class="flex-grow space-y-1 min-w-0">
+                        <span class="text-[9px] font-extrabold text-pink-600 uppercase tracking-wider block">PHÙ HỢP VỚI BẠN</span>
+                        <h4 class="font-extrabold text-gray-800 text-xs truncate leading-none">${act.title}</h4>
+                        <p class="text-[10px] text-gray-500 flex items-center gap-1">
+                            <i data-lucide="clock" class="w-3 h-3 text-pink-400"></i> ${act.time}
+                        </p>
+                    </div>
+                    <button onclick="navigateTo('activity-detail', ${act.id})" class="p-1.5 bg-pink-50 hover:bg-pink-100 text-pink-600 rounded-full transition-colors flex-shrink-0">
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // --- 7. ACTIVITY DETAIL & PAYMENT (Chi tiết hoạt động & Thanh toán) ---
+        let currentPayingActivity = null;
+        function renderActivityDetail(actId) {
+            const db = getDb();
+            const act = db.activities.find(a => a.id === parseInt(actId));
+            const user = getLoggedUser();
+            const container = document.getElementById('activityDetailContent');
+
+            if (!act) {
+                container.innerHTML = `<p class="text-center py-12 text-gray-500">Không tìm thấy hoạt động yêu cầu!</p>`;
+                return;
+            }
+
+            currentPayingActivity = act;
+
+            container.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                    <!-- Hình ảnh & Mô tả -->
+                    <div class="md:col-span-7 space-y-4">
+                        <div class="h-64 sm:h-80 bg-cover bg-center rounded-2xl shadow" style="background-image: url('${act.banner}')"></div>
+                        <span class="inline-block px-3 py-1 bg-pink-100 text-pink-700 text-xs font-bold rounded-full">
+                            ${act.isFee ? 'Có phí tham gia' : 'Hoàn toàn miễn phí'}
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-800 leading-tight">${act.title}</h2>
+                        <div class="space-y-1 text-sm text-gray-500">
+                            <p class="flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-pink-500"></i> ${act.time}</p>
+                            <p class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-pink-500"></i> Sảnh Phạm Văn Đồng - Gigamall</p>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed pt-3 border-t border-pink-100">${act.desc}</p>
+                    </div>
+
+                    <!-- Đăng ký & Thanh toán -->
+                    <div class="md:col-span-5 bg-pink-50/50 rounded-2xl p-6 border border-pink-100/80 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-base mb-4">Mẫu đăng ký tham gia</h3>
+                            <div class="space-y-3 text-xs">
+                                <div>
+                                    <label class="block font-bold text-gray-600 mb-0.5">Mã số định danh của bạn</label>
+                                    <input type="text" readonly value="${user ? user.code : ''}" class="w-full px-3 py-2 border border-pink-200 bg-white rounded-lg font-mono">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-gray-600 mb-0.5">Email nhận vé điện tử</label>
+                                    <input type="text" readonly value="${user ? user.email : ''}" class="w-full px-3 py-2 border border-pink-200 bg-white rounded-lg">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cổng chuyển khoản giả lập nếu có phí -->
+                        ${act.isFee ? `
+                            <div class="mt-4 pt-4 border-t border-pink-100 space-y-3 text-xs">
+                                <span class="font-bold text-red-600 block">⚠️ Đây là hoạt động thu phí bổ sung:</span>
+                                <div class="bg-white p-3 rounded-xl border border-pink-100 flex items-center justify-between">
+                                    <div>
+                                        <p class="text-gray-500">Số tiền cần đóng góp:</p>
+                                        <p class="text-lg font-extrabold text-pink-600">${act.fee.toLocaleString()} VND</p>
+                                    </div>
+                                    <!-- QR Code giả lập từ Techcombank -->
+                                    <div class="w-16 h-16 bg-white border border-gray-200 rounded flex items-center justify-center p-1 font-bold text-[8px] text-center text-pink-600">
+                                        [QR SAKURA PAY]
+                                    </div>
+                                </div>
+                                <p class="text-[10px] text-gray-400">Nội dung CK: <span class="font-bold text-gray-600 font-mono">${user ? user.code : ''} DONGGOPI_ACT_${act.id}</span></p>
+                            </div>
+                        ` : ''}
+
+                        <button onclick="handleRegisterActivitySubmit()" class="w-full py-3 bg-pink-600 hover:bg-pink-700 text-white font-extrabold rounded-xl transition-all shadow-md mt-6">
+                            Xác Nhận Đăng Ký Trực Tuyến
+                        </button>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function handleRegisterActivitySubmit() {
+            const user = getLoggedUser();
+            if (!user) return;
+
+            logHistory('registration', 'Đăng ký workshop/sự kiện', `Đăng ký thành công tham gia "${currentPayingActivity.title}" lúc ${currentPayingActivity.time}.`);
+            simulateEmailNotification(user.email, user.name, user.code);
+            showToast(`Bạn đã đăng ký thành công hoạt động "${currentPayingActivity.title}"! Vé điện tử gửi tới email của bạn.`, "success");
+            navigateTo('home');
+        }
+
+        // --- 8. REVIEWS & FEEDBACKS (Quản lý đánh giá khách tham quan) ---
+        let currentRating = 5;
+        function setRating(val) {
+            currentRating = val;
+            const stars = document.querySelectorAll('.star-btn');
+            stars.forEach((star, idx) => {
+                if (idx < val) {
+                    star.classList.add('text-yellow-400');
+                    star.classList.remove('text-gray-300');
+                } else {
+                    star.classList.remove('text-yellow-400');
+                    star.classList.add('text-gray-300');
+                }
+            });
+        }
+
+        function renderReviews() {
+            const db = getDb();
+            const container = document.getElementById('reviewsList');
+            container.innerHTML = db.reviews.map(rev => `
+                <div class="bg-white rounded-2xl p-5 border border-pink-100 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-yellow-400 font-bold">${'★'.repeat(rev.rating)}${'☆'.repeat(5 - rev.rating)}</span>
+                            <span class="text-[10px] bg-pink-50 text-pink-600 px-2 py-0.5 rounded-full font-bold">Ẩn danh</span>
+                        </div>
+                        <p class="text-xs text-gray-600 italic leading-relaxed">"${rev.content}"</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-pink-50 flex items-center justify-between text-[10px] text-gray-400">
+                        <span>Giới tính: ${rev.gender} | Tuổi: ${rev.age}</span>
+                        <span class="font-semibold text-pink-500">${rev.ward}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function handleNewReview(e) {
+            e.preventDefault();
+            const db = getDb();
+            const newRev = {
+                id: db.reviews.length + 1,
+                rating: currentRating,
+                content: document.getElementById('reviewText').value,
+                ward: document.getElementById('reviewWard').value,
+                age: parseInt(document.getElementById('reviewAge').value),
+                gender: document.getElementById('reviewGender').value
+            };
+
+            db.reviews.unshift(newRev);
+            saveDb(db);
+            renderReviews();
+            document.getElementById('reviewText').value = '';
+            showToast("Cảm ơn bạn đã gửi đánh giá quý giá giúp Lễ hội ngày một hoàn thiện hơn!", "success");
+        }
+
+        // --- 9. BOOTHS & INTERACTIVE CHECK-IN (Bản đồ tương tác sảnh Phạm Văn Đồng) ---
+        function renderBooths() {
+            const db = getDb();
+            const container = document.getElementById('boothsList');
+
+            container.innerHTML = db.booths.map(b => `
+                <div class="bg-white rounded-2xl p-4 border border-pink-100 shadow-sm flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm ${b.checked ? 'bg-green-100 text-green-600' : 'bg-pink-100 text-pink-600'}">
+                            ${b.checked ? '✓' : b.id}
+                        </div>
+                        <div>
+                            <h4 class="font-extrabold text-gray-800 text-xs sm:text-sm leading-tight">${b.name}</h4>
+                            <p class="text-[10px] text-pink-600 flex items-center gap-0.5 mt-0.5">
+                                <i data-lucide="map-pin" class="w-3 h-3"></i> ${b.location_label}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="viewBooth(${b.id})" class="px-3 py-1.5 bg-pink-50 hover:bg-pink-100 text-pink-600 text-xs font-bold rounded-lg transition-colors">
+                            Nhiệm Vụ
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function updateCheckinProgress() {
+            const db = getDb();
+            const checkedCount = db.booths.filter(b => b.checked).length;
+            const progressPct = (checkedCount / db.booths.length) * 100;
+            
+            document.getElementById('checkinProgressLabel').innerText = `Đã check-in: ${checkedCount} / ${db.booths.length} gian hàng`;
+            document.getElementById('checkinProgressBar').style.width = `${progressPct}%`;
+        }
+
+        function viewBooth(id) {
+            navigateTo('booth-detail', id);
+        }
+
+        let currentActiveBooth = null;
+        function renderBoothDetail(boothId) {
+            const db = getDb();
+            const booth = db.booths.find(b => b.id === parseInt(boothId));
+            const container = document.getElementById('boothDetailContent');
+
+            if (!booth) {
+                container.innerHTML = `<p class="text-center py-12 text-gray-500">Không tìm thấy thông tin gian hàng!</p>`;
+                return;
+            }
+
+            currentActiveBooth = booth;
+
+            // Đọc các ảnh check-in riêng của booth này từ localStorage
+            const localPhotos = JSON.parse(localStorage.getItem(`booth_photos_${booth.id}`)) || [];
+
+            container.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                    <!-- Thông tin nhiệm vụ -->
+                    <div class="md:col-span-6 space-y-4">
+                        <span class="text-xs font-black uppercase text-pink-600 tracking-widest block">GIAN HÀNG SỐ ${booth.id}</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-800 leading-tight">${booth.name}</h2>
+                        <p class="text-sm text-gray-500 flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-pink-500"></i> ${booth.location_label}</p>
+                        
+                        <div class="bg-pink-50 p-4 rounded-xl border border-pink-100 space-y-2">
+                            <span class="text-xs font-bold text-pink-700 uppercase tracking-wider block">🎯 Nhiệm vụ check-in cần làm:</span>
+                            <p class="text-sm text-gray-700 font-semibold">${booth.mission}</p>
+                        </div>
+
+                        <div class="bg-yellow-50 p-4 rounded-xl border border-yellow-200 space-y-2">
+                            <span class="text-xs font-bold text-yellow-700 uppercase tracking-wider block">🎁 Phần quà nhận được:</span>
+                            <p class="text-sm text-gray-700 font-semibold">${booth.reward}</p>
+                        </div>
+
+                        <div class="flex gap-3 pt-4">
+                            <button onclick="handleCheckInSubmit(${booth.id})" class="flex-1 py-3 bg-pink-600 hover:bg-pink-700 text-white font-extrabold rounded-xl transition-all shadow-md">
+                                ${booth.checked ? 'Đã Check-in thành công ✓' : 'Xác nhận hoàn thành check-in'}
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Upload ảnh trực tiếp & AI kiểm duyệt -->
+                    <div class="md:col-span-6 bg-pink-50/50 rounded-2xl p-6 border border-pink-100 space-y-4 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-gray-800 text-sm mb-2">Bằng chứng hoàn thành nhiệm vụ</h4>
+                            <p class="text-xs text-gray-500 mb-4">Bạn có thể chụp ảnh hoặc đăng tải bằng chứng hoàn thành nhiệm vụ để hệ thống duyệt quà tự động qua AI.</p>
+                            
+                            <!-- Hộp tải ảnh lên trực tiếp từ thiết bị -->
+                            <div class="border-2 border-dashed border-pink-300 rounded-xl p-4 text-center bg-white cursor-pointer hover:bg-pink-50/40 relative">
+                                <input type="file" id="boothPhotoUploader" accept="image/*" onchange="runAiCheckPhoto(this)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                                <div class="space-y-1">
+                                    <i data-lucide="camera" class="w-8 h-8 text-pink-500 mx-auto"></i>
+                                    <span class="text-xs font-semibold text-pink-700 block">Tải ảnh của bạn lên</span>
+                                    <span class="text-[9px] text-gray-400 block">(Cho phép upload trực tiếp từ Camera điện thoại / Laptop)</span>
+                                </div>
+                            </div>
+
+                            <div id="aiCheckLoading" class="hidden flex items-center justify-center gap-2 py-3 mt-3">
+                                <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-pink-600"></div>
+                                <span class="text-xs font-bold text-pink-700">AI Kiosk đang phân tích và kiểm chứng ảnh...</span>
+                            </div>
+
+                            <!-- Hiển thị ảnh vừa upload và trạng thái AI -->
+                            <div id="aiCheckResult" class="hidden bg-white p-3 rounded-xl border border-pink-100 mt-4 animate-fade-in text-xs space-y-2">
+                                <span class="font-bold text-green-600 block">✓ AI Đã Kiểm Chứng: HỢP LỆ</span>
+                                <p class="text-gray-500 leading-relaxed">Hình ảnh hoàn thành hoạt động hợp lệ, hệ thống đã cộng tích lũy điểm thưởng may mắn.</p>
+                                <img id="uploadedImagePreview" class="w-full max-h-36 object-contain rounded-lg border border-pink-100 mx-auto" />
+                            </div>
+                        </div>
+
+                        <!-- Danh sách ảnh check-in mẫu do người dùng đã đăng -->
+                        <div class="space-y-2 mt-4 pt-4 border-t border-pink-100">
+                            <span class="text-xs font-bold text-gray-600 block">Ảnh tham quan từ khách hàng khác:</span>
+                            <div class="grid grid-cols-4 gap-2" id="boothPhotosFeed">
+                                <div class="w-full h-12 bg-gray-200 rounded-lg bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?q=80&w=150')"></div>
+                                <div class="w-full h-12 bg-gray-200 rounded-lg bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=150')"></div>
+                                <div class="w-full h-12 bg-gray-200 rounded-lg bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1503899036084-c55cdd92da26?q=80&w=150')"></div>
+                                <div class="w-full h-12 bg-gray-200 rounded-lg bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=150')"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function handleCheckInSubmit(boothId) {
+            const db = getDb();
+            const idx = db.booths.findIndex(b => b.id === boothId);
+            if (idx !== -1) {
+                db.booths[idx].checked = true;
+                saveDb(db);
+                
+                logHistory('check-in', 'Check-in gian hàng thành công', `Đã check-in thành công tại "${db.booths[idx].name}" và nhận quà: ${db.booths[idx].reward}.`);
+                showToast(`Check-in thành công tại gian hàng "${db.booths[idx].name}"!`, "success");
+                navigateTo('game');
+            }
+        }
+
+        // --- 10. AI PHOTO CHECK & SCAN (Trình kiểm duyệt bằng AI giả lập) ---
+        function runAiCheckPhoto(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('aiCheckLoading').classList.remove('hidden');
+                    document.getElementById('aiCheckResult').classList.add('hidden');
+                    
+                    setTimeout(() => {
+                        document.getElementById('aiCheckLoading').classList.add('hidden');
+                        document.getElementById('aiCheckResult').classList.remove('hidden');
+                        document.getElementById('uploadedImagePreview').src = e.target.result;
+                        
+                        // Tự động kích hoạt check-in thành công sau khi upload bằng chứng
+                        handleCheckInSubmit(currentActiveBooth.id);
+                        
+                        logHistory('photo-upload', 'Upload ảnh minh chứng', `Đã upload bằng chứng check-in tại "${currentActiveBooth.name}".`);
+                    }, 1500); // Trả về sau 1.5s phân tích giả lập
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // --- 11. YUKATA EXPERIENCE TABS & AI SCANS (Trải nghiệm Yukata) ---
+        let currentYukataTab = 'design';
+        function switchYukataTab(tabId) {
+            currentYukataTab = tabId;
+            if (tabId === 'design') {
+                document.getElementById('yukataTab-design').classList.remove('hidden');
+                document.getElementById('yukataTab-rent').classList.add('hidden');
+                document.getElementById('btnYukataDesign').classList.add('border-pink-600', 'text-pink-600');
+                document.getElementById('btnYukataRent').classList.remove('border-pink-600', 'text-pink-600');
+                document.getElementById('btnYukataRent').classList.add('border-transparent', 'text-gray-500');
+            } else {
+                document.getElementById('yukataTab-design').classList.add('hidden');
+                document.getElementById('yukataTab-rent').classList.remove('hidden');
+                document.getElementById('btnYukataRent').classList.add('border-pink-600', 'text-pink-600');
+                document.getElementById('btnYukataRent').classList.remove('border-transparent', 'text-gray-500');
+                document.getElementById('btnYukataDesign').classList.remove('border-pink-600', 'text-pink-600');
+                document.getElementById('btnYukataDesign').classList.add('border-transparent', 'text-gray-500');
+            }
+        }
+
+        function previewUploadedImage(input, previewId) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById(previewId);
+                    img.src = e.target.result;
+                    img.classList.remove('hidden');
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function updateYukataLivePreview() {
+            const color = document.getElementById('ydColor').value;
+            const obi = document.getElementById('ydObi').value;
+            const inner = document.getElementById('ydInner').value;
+            const pattern = document.getElementById('ydPattern').value;
+            const fabric = document.getElementById('ydFabric').value;
+
+            document.getElementById('lblPreviewColor').innerText = color;
+            document.getElementById('lblPreviewObi').innerText = obi;
+            document.getElementById('lblPreviewInner').innerText = inner;
+            document.getElementById('lblPreviewPattern').innerText = pattern;
+            document.getElementById('lblPreviewFabric').innerText = fabric;
+
+            // Đổi màu nền của live preview dựa theo màu chọn để tăng tính tương tác sinh động
+            const canvas = document.getElementById('yukataLiveCanvas');
+            if (color.includes('Hồng')) canvas.style.background = 'rgba(244, 63, 94, 0.4)';
+            else if (color.includes('Xanh')) canvas.style.background = 'rgba(14, 165, 233, 0.4)';
+            else if (color.includes('Tím')) canvas.style.background = 'rgba(168, 85, 247, 0.4)';
+            else if (color.includes('Đen')) canvas.style.background = 'rgba(39, 39, 42, 0.4)';
+            else canvas.style.background = 'rgba(255, 255, 255, 0.4)';
+        }
+
+        function handleSaveYukataDesign(e) {
+            e.preventDefault();
+            const color = document.getElementById('ydColor').value;
+            const fabric = document.getElementById('ydFabric').value;
+
+            logHistory('design-yukata', 'Lưu bản thiết kế Yukata', `Đã lưu bản thiết kế may riêng: Màu ${color}, Chất liệu ${fabric}. Gói may thủ công 750.000 VND.`);
+            showToast("Bản vẽ thiết kế Yukata đã được lưu lại thành công vào kho cá nhân!", "success");
+        }
+
+        function contactBtcYukata() {
+            showToast("Đã ghi nhận yêu cầu may trang phục riêng của bạn! BTC sẽ liên hệ trực tiếp qua SĐT/Email để tư vấn số đo.", "info");
+        }
+
+        function runAiFaceScan(input) {
+            if (input.files && input.files[0]) {
+                document.getElementById('aiScanLoading').classList.remove('hidden');
+                document.getElementById('aiScanResult').classList.add('hidden');
+
+                // Mô phỏng AI quét mặt sau 2 giây
+                setTimeout(() => {
+                    document.getElementById('aiScanLoading').classList.add('hidden');
+                    document.getElementById('aiScanResult').classList.remove('hidden');
+
+                    const suggestions = [
+                        "Theo đường nét ngũ quan thanh tú và làn da sáng của bạn, một bộ Yukata màu Tím mận huyền bí với họa tiết Cánh hạc trắng bay lượn kết hợp đai Obi Vàng mù tạt sẽ giúp tôn lên trọn vẹn sự thanh tao và sang trọng quý phái nhất của bạn!",
+                        "Dựa vào góc nghiêng khuôn mặt cá tính và tràn đầy sức sống của bạn, chúng tôi đề xuất bộ Yukata màu Xanh lam sóng biển phối họa tiết Sóng nước Seigaiha rực rỡ, kèm đai Obi Đỏ cam mặt trời để thể hiện sự phóng khoáng và tràn đầy năng lượng tươi mới!",
+                        "Nét mặt hiền hòa và nụ cười ấm áp của bạn vô cùng lý tưởng để mặc bộ Yukata màu Hồng phấn Cherry dịu nhẹ, thêu họa tiết Hoa anh đào bay rơi kết hợp cùng đai Obi Tím hoa oải hương."
+                    ];
+
+                    const randText = suggestions[Math.floor(Math.random() * suggestions.length)];
+                    document.getElementById('aiFaceSuggestText').innerText = randText;
+                    
+                    logHistory('design-yukata', 'Dùng Kiosk AI quét mặt gợi ý Yukata', 'Kiosk AI gợi ý gói Yukata phù hợp dựa trên phân tích hình dáng gương mặt.');
+                }, 2000);
+            }
+        }
+
+        // --- 12. HAUNTED HOUSE TICKET PRICE (Nhà Ma Huyết Anh Đào) ---
+        function updateHauntedPrice() {
+            const type = document.getElementById('hTicketType').value;
+            const qty = parseInt(document.getElementById('hQuantity').value) || 1;
+            const singlePrice = type === 'nhom' ? 50000 : 65000;
+            const total = singlePrice * qty;
+
+            document.getElementById('hTotalPrice').innerText = `${total.toLocaleString()} VND`;
+        }
+
+        function handleHauntedRegister(e) {
+            e.preventDefault();
+            const user = getLoggedUser();
+            if (!user) return;
+
+            const type = document.getElementById('hTicketType').value === 'nhom' ? 'Gói Nhóm (3-5 người)' : 'Gói Cặp Đôi';
+            const qty = document.getElementById('hQuantity').value;
+            const price = document.getElementById('hTotalPrice').innerText;
+
+            logHistory('haunted', 'Mua vé Nhà Ma Huyết Anh Đào', `Đặt thành công ${qty} vé ${type}. Tổng: ${price}.`);
+            simulateEmailNotification(user.email, user.name, user.code);
+            showToast(`Đã nhận đăng ký đột nhập nhà ma! Mã chuyển khoản vé điện tử đã được gửi về email.`, "success");
+            navigateTo('home');
+        }
+
+        // --- 13. COMMUNITY MULTI-VOTE (Cộng đồng Manga & Cosplay) ---
+        let currentCommunitySub = 'manga';
+        function switchCommunitySub(subId) {
+            currentCommunitySub = subId;
+            if (subId === 'manga') {
+                document.getElementById('communitySub-manga').classList.remove('hidden');
+                document.getElementById('communitySub-cosplay').classList.add('hidden');
+                document.getElementById('btnSubManga').classList.add('border-pink-600', 'text-pink-600');
+                document.getElementById('btnSubCosplay').classList.remove('border-pink-600', 'text-pink-600');
+                document.getElementById('btnSubCosplay').classList.add('border-transparent', 'text-gray-500');
+            } else {
+                document.getElementById('communitySub-manga').classList.add('hidden');
+                document.getElementById('communitySub-cosplay').classList.remove('hidden');
+                document.getElementById('btnSubCosplay').classList.add('border-pink-600', 'text-pink-600');
+                document.getElementById('btnSubManga').classList.remove('border-pink-600', 'text-pink-600');
+                document.getElementById('btnSubManga').classList.add('border-transparent', 'text-gray-500');
+            }
+        }
+
+        function renderCommunityCandidates() {
+            const db = getDb();
+            const user = getLoggedUser();
+            const votedSet = JSON.parse(localStorage.getItem(`voted_candidates_${user ? user.code : ''}`)) || [];
+
+            // Render Manga
+            const mangaCont = document.getElementById('mangaCandidatesList');
+            mangaCont.innerHTML = db.mangaCandidates.map(cand => {
+                const hasVoted = votedSet.includes(cand.id);
+                return `
+                    <div class="glass-card rounded-2xl p-4 border border-pink-100 flex gap-4">
+                        <div class="w-24 h-24 bg-cover bg-center rounded-xl flex-shrink-0" style="background-image: url('${cand.image}')"></div>
+                        <div class="flex-grow space-y-1 min-w-0 flex flex-col justify-between">
+                            <div>
+                                <h4 class="font-extrabold text-gray-800 text-sm truncate">${cand.name}</h4>
+                                <p class="text-[10px] text-gray-500 line-clamp-2 mt-0.5 leading-relaxed">${cand.description}</p>
+                            </div>
+                            <div class="flex items-center justify-between mt-2">
+                                <span class="text-xs font-bold text-pink-600">${cand.votes} phiếu bầu</span>
+                                <button onclick="handleVoteCandidate(${cand.id})" class="px-3 py-1.5 ${hasVoted ? 'bg-gray-200 text-gray-500' : 'bg-pink-600 hover:bg-pink-700 text-white'} text-xs font-bold rounded-lg transition-all" ${hasVoted ? 'disabled' : ''}>
+                                    ${hasVoted ? 'Đã bình chọn' : 'Bình Chọn'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Render Cosplay
+            const cosplayCont = document.getElementById('cosplayCandidatesList');
+            cosplayCont.innerHTML = db.cosplayCandidates.map(cand => {
+                const hasVoted = votedSet.includes(cand.id);
+                return `
+                    <div class="glass-card rounded-2xl overflow-hidden border border-pink-100 flex flex-col justify-between">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('${cand.image}')"></div>
+                        <div class="p-4 space-y-2">
+                            <h4 class="font-extrabold text-gray-800 text-sm truncate">${cand.name}</h4>
+                            <p class="text-xs text-gray-500 line-clamp-3 leading-relaxed">${cand.description}</p>
+                        </div>
+                        <div class="p-4 bg-pink-50/50 border-t border-pink-100/30 flex items-center justify-between">
+                            <span class="text-xs font-bold text-pink-600">${cand.votes} phiếu</span>
+                            <button onclick="handleVoteCandidate(${cand.id})" class="px-4 py-1.5 ${hasVoted ? 'bg-gray-200 text-gray-500' : 'bg-pink-600 hover:bg-pink-700 text-white'} text-xs font-bold rounded-lg transition-all" ${hasVoted ? 'disabled' : ''}>
+                                ${hasVoted ? 'Đã vote ✓' : 'Vote Thí Sinh'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleVoteCandidate(id) {
+            const user = getLoggedUser();
+            if (!user) return;
+
+            const votedKey = `voted_candidates_${user.code}`;
+            let votedSet = JSON.parse(localStorage.getItem(votedKey)) || [];
+
+            if (votedSet.includes(id)) {
+                showToast("Tài khoản của bạn đã tham gia bình chọn cho đề cử này trước đó!", "warning");
+                return;
+            }
+
+            // Lưu trạng thái đã vote
+            votedSet.push(id);
+            localStorage.setItem(votedKey, JSON.stringify(votedSet));
+
+            // Tăng số phiếu trong Database
+            const db = getDb();
+            let matched = db.mangaCandidates.find(c => c.id === id);
+            if (!matched) {
+                matched = db.cosplayCandidates.find(c => c.id === id);
+            }
+
+            if (matched) {
+                matched.votes += 1;
+                saveDb(db);
+                
+                logHistory('vote', 'Bình chọn đề cử', `Đã tham gia bỏ phiếu bình chọn cho thí sinh/manga "${matched.name}".`);
+                showToast(`Bỏ phiếu thành công cho "${matched.name}"! Cảm ơn sự nhiệt tình của bạn.`, "success");
+                renderCommunityCandidates();
+            }
+        }
+
+        // --- 14. CULTURE ARTICLES (Góc viết bài văn hóa) ---
+        let currentArticleFilter = 'all';
+        function filterArticles(category) {
+            currentArticleFilter = category;
+            
+            // Cập nhật giao diện nút bấm active
+            const buttons = document.querySelectorAll('#cultureFilters button');
+            buttons.forEach(btn => {
+                if (btn.innerText.includes(category) || (category === 'all' && btn.innerText === 'Tất cả')) {
+                    btn.className = "px-4 py-1.5 rounded-full text-xs font-bold bg-pink-600 text-white";
+                } else {
+                    btn.className = "px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-pink-200 text-gray-600 hover:bg-pink-50";
+                }
+            });
+
+            renderArticles();
+        }
+
+        function renderArticles() {
+            const db = getDb();
+            const container = document.getElementById('articlesList');
+            
+            const filtered = currentArticleFilter === 'all' 
+                ? db.articles 
+                : db.articles.filter(a => a.category === currentArticleFilter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-full py-12 text-center text-gray-500">Chưa có bài viết nào thuộc chủ đề này. Hãy là người đầu tiên đăng bài!</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(art => `
+                <div class="glass-card rounded-2xl overflow-hidden border border-pink-100 flex flex-col justify-between transition-transform hover:scale-102">
+                    <div>
+                        <div class="h-44 bg-cover bg-center" style="background-image: url('${art.image}')"></div>
+                        <div class="p-4 space-y-2">
+                            <span class="inline-block px-2.5 py-0.5 bg-pink-100 text-pink-700 text-[10px] font-bold rounded-full">${art.category}</span>
+                            <h4 class="font-extrabold text-gray-800 text-sm leading-tight line-clamp-2">${art.title}</h4>
+                            <p class="text-xs text-gray-500">Bởi: ${art.author} | Đăng bởi thành viên</p>
+                            <p class="text-xs text-gray-600 line-clamp-3 leading-relaxed mt-2">${art.summary}</p>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-pink-50/50 border-t border-pink-100/30">
+                        <button onclick="navigateTo('article-detail', ${art.id})" class="w-full py-2 bg-white border border-pink-200 hover:bg-pink-50 text-pink-600 font-bold text-xs rounded-xl transition-all">
+                            Đọc Bài Viết
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderArticleDetail(artId) {
+            const db = getDb();
+            const art = db.articles.find(a => a.id === parseInt(artId));
+            const container = document.getElementById('articleDetailContent');
+
+            if (!art) {
+                container.innerHTML = `<p class="text-center py-12 text-gray-500">Không tìm thấy bài viết!</p>`;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <span class="inline-block px-3 py-1 bg-pink-100 text-pink-700 text-xs font-bold rounded-full">${art.category}</span>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold text-gray-800 leading-tight">${art.title}</h1>
+                    <div class="flex items-center gap-2 text-xs sm:text-sm text-gray-500 pb-4 border-b border-pink-100">
+                        <p>Tác giả: <strong>${art.author}</strong></p>
+                        <span>•</span>
+                        <p>Đăng vào: Lễ hội Hoa Anh Đào 2026</p>
+                    </div>
+                    <div class="w-full h-64 sm:h-96 bg-cover bg-center rounded-2xl shadow" style="background-image: url('${art.image}')"></div>
+                    <p class="text-sm text-gray-700 leading-relaxed whitespace-pre-line font-medium">${art.content}</p>
+                </div>
+            `;
+        }
+
+        function handleCreateArticle(e) {
+            e.preventDefault();
+            const db = getDb();
+            
+            const newArt = {
+                id: db.articles.length + 1,
+                title: document.getElementById('artTitle').value,
+                category: document.getElementById('artCategory').value,
+                author: document.getElementById('artAuthor').value,
+                summary: document.getElementById('artSummary').value,
+                content: document.getElementById('artContent').value,
+                image: "https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?q=80&w=600" // Placeholder
+            };
+
+            db.articles.push(newArt);
+            saveDb(db);
+
+            logHistory('photo-upload', 'Tự đăng tải câu chuyện văn hóa', `Đã biên soạn và xuất bản bài viết mới "${newArt.title}".`);
+            showToast("Tuyệt vời! Bài viết văn hóa của bạn đã được xuất bản rộng rãi trên cổng tin tức.", "success");
+            
+            // Chuyển hướng về trang chủ văn hóa
+            navigateTo('culture');
+        }
+
+        // --- 15. HISTORY LOGS SYSTEM (Lịch sử hoạt động) ---
+        let currentHistoryFilter = 'all';
+        function logHistory(type, title, desc) {
+            const user = getLoggedUser();
+            if (!user) return;
+
+            const logKey = `history_logs_${user.code}`;
+            let logs = JSON.parse(localStorage.getItem(logKey)) || [];
+
+            const newLog = {
+                id: Date.now(),
+                type: type,
+                title: title,
+                desc: desc,
+                time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' - ' + new Date().toLocaleDateString('vi-VN')
+            };
+
+            logs.unshift(newLog);
+            localStorage.setItem(logKey, JSON.stringify(logs));
+        }
+
+        function filterHistoryLogs(val) {
+            currentHistoryFilter = val;
+            renderHistoryLogs();
+        }
+
+        function renderHistoryLogs() {
+            const user = getLoggedUser();
+            const container = document.getElementById('historyLogsContainer');
+            if (!user) {
+                container.innerHTML = `<p class="text-center py-12 text-gray-500">Hãy đăng ký tài khoản để theo dõi lịch trình!</p>`;
+                return;
+            }
+
+            const logs = JSON.parse(localStorage.getItem(`history_logs_${user.code}`)) || [
+                { id: 1, type: "registration", title: "Khởi tạo tài khoản", desc: `Đăng ký thành viên ${user.name} thành công.`, time: "Vừa xong" }
+            ];
+
+            const filtered = currentHistoryFilter === 'all' 
+                ? logs 
+                : logs.filter(l => l.type === currentHistoryFilter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p class="text-center py-12 text-zinc-400 text-xs">Chưa có bản ghi hoạt động nào khớp với bộ lọc.</p>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(log => `
+                <div class="p-4 bg-white rounded-xl border border-pink-100 flex items-start gap-3">
+                    <div class="p-2 rounded-lg bg-pink-100 text-pink-600 flex-shrink-0 mt-0.5">
+                        <i data-lucide="${log.type === 'check-in' ? 'check' : 'activity'}" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex-grow space-y-1">
+                        <div class="flex items-center justify-between">
+                            <span class="font-extrabold text-xs sm:text-sm text-gray-800">${log.title}</span>
+                            <span class="text-[10px] text-gray-400 font-medium">${log.time}</span>
+                        </div>
+                        <p class="text-xs text-gray-600 leading-relaxed">${log.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // --- 16. CHATBOX AI ASSISTANT (Trợ lý ảo thông minh) ---
+        let isChatboxOpen = false;
+        function toggleAiChatbox(show = null) {
+            isChatboxOpen = show !== null ? show : !isChatboxOpen;
+            const chatWindow = document.getElementById('aiChatboxWindow');
+            if (isChatboxOpen) {
+                chatWindow.classList.remove('hidden');
+                chatWindow.classList.add('flex');
+            } else {
+                chatWindow.classList.add('hidden');
+                chatWindow.classList.remove('flex');
+            }
+        }
+
+        function sendAiChatboxMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('aiChatboxInput');
+            const query = input.value.trim().toLowerCase();
+            if (!query) return;
+
+            // Render tin nhắn của User
+            const msgsContainer = document.getElementById('aiChatboxMessages');
+            msgsContainer.innerHTML += `
+                <div class="flex items-start gap-2.5 justify-end">
+                    <div class="bg-pink-600 text-white p-3 rounded-2xl rounded-tr-none max-w-[80%] leading-relaxed">
+                        ${input.value}
+                    </div>
+                </div>
+            `;
+
+            const userQueryText = input.value;
+            input.value = '';
+            msgsContainer.scrollTop = msgsContainer.scrollHeight;
+
+            // Phản hồi AI giả lập thông minh theo từ khóa
+            setTimeout(() => {
+                let reply = "Cảm ơn câu hỏi của bạn. Tôi là trợ lý lễ hội, bạn có thể hỏi các từ khóa như: 'may yukata', 'thuê đồ', 'giá vé nhà ma', 'lịch trình', 'gian hàng check-in'...";
+
+                if (query.includes('may yukata') || query.includes('thiết kế') || query.includes('design')) {
+                    reply = "Gói May Thiết Kế Yukata độc quyền có mức phí ưu đãi là 750.000 VND. Thời gian hoàn thiện sớm nhất trước khi sảnh lễ hội hoa anh đào khai mạc. Bạn có thể nhấn 'May Đo BTC' để ghi nhận kích cỡ đo đạc nhé!";
+                } else if (query.includes('thuê') || query.includes('rent') || query.includes('kiosk')) {
+                    reply = "Tại lễ hội, bạn có thể thuê đồ Yukata dạo phố tự do chỉ với 50.000 VND/giờ tại gian hàng Mystical Yukata Shop bên trái cổng vào. Nhớ trải nghiệm Kiosk AI để quét mặt gợi ý tone màu phù hợp nhất nhé!";
+                } else if (query.includes('nhà ma') || query.includes('chồng tôi đâu') || query.includes('chiyo')) {
+                    reply = "Mê cung Nhà Ma 'Lời Nguyền Huyết Anh Đào' bối cảnh 1945 có giá vé là 50.000 VND cho nhóm và 65.000 VND cho cặp đôi. Với cơ chế 3 loại Kết Cục khác nhau, liệu nhóm bạn có giúp linh hồn Chiyo siêu thoát thành công?";
+                } else if (query.includes('lịch trình') || query.includes('thời gian') || query.includes('địa điểm')) {
+                    reply = "Lễ hội diễn ra từ ngày 21/03 đến 03/05/2026 tại sảnh Phạm Văn Đồng - TTTM Gigamall. Hãy click vào từng mốc thời gian trên timeline trang chủ để mở khóa các workshop làm gốm, nặn đất sét, pha trà matcha hay biểu diễn cosplay!";
+                } else if (query.includes('check') || query.includes('gian hàng') || query.includes('game') || query.includes('bản đồ')) {
+                    reply = "Có tất cả 10 trạm gian hàng và khu check-in xung quanh sảnh chính Gigamall. Bạn hãy chụp ảnh check-in rồi upload ảnh lên để AI quét nhận dạng duyệt thưởng, tích lũy tiến trình nhận trọn bộ Sticker & bùa may mắn Omamori nhé!";
+                } else if (query.includes('vote') || query.includes('bình chọn') || query.includes('manga') || query.includes('cosplay')) {
+                    reply = "Hệ thống chỉ cho phép mỗi tài khoản vote một lần duy nhất cho Manga One-shot hoặc thí sinh Cosplay để đảm bảo tính công bằng. Hãy vào tab Cộng Đồng bình chọn cho tác phẩm tâm đắc nhất nhé!";
+                }
+
+                msgsContainer.innerHTML += `
+                    <div class="flex items-start gap-2.5">
+                        <span class="text-xl">🌸</span>
+                        <div class="bg-pink-100/80 text-pink-900 p-3 rounded-2xl rounded-tl-none max-w-[80%] leading-relaxed">
+                            ${reply}
+                        </div>
+                    </div>
+                `;
+                msgsContainer.scrollTop = msgsContainer.scrollHeight;
+            }, 800);
+        }
+
+        // --- 17. REAL-TIME DATA UPDATES (Giả lập cập nhật thời gian thực qua Polling đơn giản) ---
+        function startRealTimeSimulation() {
+            setInterval(() => {
+                // Tăng phiếu bầu ngẫu nhiên cho một số thí sinh trong Tab cộng đồng để mô phỏng tương tác đông đúc
+                const db = getDb();
+                const randType = Math.random() > 0.5 ? 'mangaCandidates' : 'cosplayCandidates';
+                const randIndex = Math.floor(Math.random() * db[randType].length);
+                
+                db[randType][randIndex].votes += Math.floor(Math.random() * 3) + 1;
+                saveDb(db);
+
+                // Nếu đang đứng tại tab cộng đồng, tự động cập nhật số phiếu live mà không cần reload
+                if (currentActivePage === 'community') {
+                    renderCommunityCandidates();
+                }
+
+                // Đổ ngẫu nhiên bình luận mới vào phòng chat cộng đồng giả lập
+                simulateIncomingCommunityChat();
+            }, 5000); // 5 giây cập nhật một lần
+        }
+
+        const CHAT_USERS_MOCK = ["Yuki_Kun", "Sakura_Girl", "An_HCMC", "Thanh_Thu", "Giga_Fan", "Minh_Quan"];
+        const CHAT_MESSAGES_MOCK = [
+            "Có ai vừa đi nhà ma về chưa? Có tìm thấy mật hàm ẩn giấu bí mật của Kazuo ko?",
+            "Trà matcha workshop thơm lừng luôn mng ơi, uống cực đậm vị Trà Đạo.",
+            "Chiều nay ai đi coi múa Yosakoi ở sảnh Phạm Văn Đồng ko, lập nhóm đi chung đi!",
+            "Kiosk AI quét mặt chuẩn ghê, ghép cho m bộ đồ màu hồng đào hợp rơ dã man.",
+            "Shin-chan One-shot manga hài hước lắm luôn á, mng nhớ vote nhaaa!"
+        ];
+
+        function simulateIncomingCommunityChat() {
+            const container = document.getElementById('communityChatMessages');
+            if (!container) return;
+
+            const randomUser = CHAT_USERS_MOCK[Math.floor(Math.random() * CHAT_USERS_MOCK.length)];
+            const randomMsg = CHAT_MESSAGES_MOCK[Math.floor(Math.random() * CHAT_MESSAGES_MOCK.length)];
+            const currentTime = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+
+            container.innerHTML += `
+                <div class="p-2 bg-pink-50 rounded-lg max-w-[85%] border border-pink-100/50">
+                    <div class="flex items-center justify-between text-[10px] mb-1">
+                        <span class="font-bold text-pink-600">${randomUser}</span>
+                        <span class="text-gray-400">${currentTime}</span>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">${randomMsg}</p>
+                </div>
+            `;
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function renderCommunityChat() {
+            const container = document.getElementById('communityChatMessages');
+            container.innerHTML = `
+                <div class="p-2 bg-pink-50 rounded-lg max-w-[85%] border border-pink-100/50">
+                    <div class="flex items-center justify-between text-[10px] mb-1">
+                        <span class="font-bold text-pink-600">Admin_Sakura</span>
+                        <span class="text-gray-400">10:00</span>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">Chào mừng toàn thể anh em Coser và Otaku tới phòng chat lễ hội. Chúc cả nhà săn được nhiều Sticker xinh nha!</p>
+                </div>
+            `;
+        }
+
+        function sendCommunityChatMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('chatMsgInput');
+            const user = getLoggedUser();
+            if (!user) return;
+
+            const container = document.getElementById('communityChatMessages');
+            const currentTime = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+
+            container.innerHTML += `
+                <div class="p-2 bg-pink-100 rounded-lg max-w-[85%] border border-pink-200 ml-auto text-right">
+                    <div class="flex items-center justify-between text-[10px] mb-1">
+                        <span class="text-gray-400">${currentTime}</span>
+                        <span class="font-bold text-pink-700">${user.name}</span>
+                    </div>
+                    <p class="text-gray-800 leading-relaxed">${input.value}</p>
+                </div>
+            `;
+            input.value = '';
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // --- 18. UTILS & UI HELPER (Hàm tiện ích) ---
+        function showToast(message, type = "success") {
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-24 left-1/2 transform -translate-x-1/2 px-4 py-2.5 rounded-full text-white text-xs sm:text-sm font-bold shadow-2xl transition-all duration-300 z-50 flex items-center gap-2 ${
+                type === 'success' ? 'bg-green-600' : type === 'warning' ? 'bg-yellow-500' : type === 'error' ? 'bg-red-600' : 'bg-pink-600'
+            }`;
+            toast.innerHTML = `✨ <span>${message}</span>`;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function simulateEmailNotification(email, name, code) {
+            console.log(`[Email System Mock] Sending to: ${email}...`);
+            console.log(`Kính gửi ${name}, Lễ Hội Hoa Anh Đào 2026 xác nhận cấp Mã vé định danh của bạn là: ${code}`);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Tạo cánh hoa đào rơi ngẫu nhiên sinh động
+        function createCherryPetals() {
+            const container = document.getElementById('petalContainer');
+            const petalCount = 20;
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = `${Math.random() * 100}%`;
+                petal.style.width = `${Math.random() * 8 + 8}px`;
+                petal.style.height = `${Math.random() * 8 + 8}px`;
+                petal.style.animationDuration = `${Math.random() * 5 + 6}s`;
+                petal.style.animationDelay = `${Math.random() * 5}s`;
+                container.appendChild(petal);
+            }
+        }
+
+        // --- 19. APP INITIALIZER (Khởi động ứng dụng) ---
+        window.onload = function() {
+            createCherryPetals();
+            updateAuthStateHeader();
+            
+            // Nếu có user lưu trong phiên, mở thẳng trang chủ, nếu chưa có bắt buộc phải đăng ký
+            const user = getLoggedUser();
+            if (user) {
+                navigateTo('home');
+            } else {
+                navigateTo('login');
+            }
+
+            // Chạy cập nhật dữ liệu tự động theo thời gian thực (SSE/Polling giả lập)
+            startRealTimeSimulation();
+        };
+    </script>
+</body>
+</html>
